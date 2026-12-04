@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" data-anda-csp content="default-src 'self'; script-src 'self' 'sha256-KGe3XhjzOTY63f83wUoJEU2LvVJg6goe9mPZJ7IBX3M=' 'sha256-ZUZUcLiTRrpGCYTolXFWR9uQecyR8j6+ge1pN4YaMWI=' 'sha256-zLqdthemClm9ZA4cnQz6HHRmBDri1m8ZjXoF/7NLFiA=' 'sha256-S606WttEJItGxWHM72hQQl+OZVd1M2JTElE9cxvtZGc=' 'sha256-VB5Vnwi9toRy+1LQKak0Pv8Do/v/ngslwo0NePgG+d8=' 'sha256-QrAtwJNNx4ZaFW8nVMgTvE0i6aaZTt1Wqisl5Qn9+vc=' 'sha256-tsxytWsKvO4s3RfYSLZACw7a4GFrVMQHLusEuRFvYnk=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: https://vqocngalfxboticcmiwh.supabase.co; connect-src 'self' blob: data: https://vqocngalfxboticcmiwh.supabase.co wss://vqocngalfxboticcmiwh.supabase.co https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" data-anda-csp content="default-src 'self'; script-src 'self' 'sha256-KGe3XhjzOTY63f83wUoJEU2LvVJg6goe9mPZJ7IBX3M=' 'sha256-z7QFHzrATroVex2pACamyB/DgbUO5i9CrAaH3XmTZ10=' 'sha256-zLqdthemClm9ZA4cnQz6HHRmBDri1m8ZjXoF/7NLFiA=' 'sha256-S606WttEJItGxWHM72hQQl+OZVd1M2JTElE9cxvtZGc=' 'sha256-VB5Vnwi9toRy+1LQKak0Pv8Do/v/ngslwo0NePgG+d8=' 'sha256-QrAtwJNNx4ZaFW8nVMgTvE0i6aaZTt1Wqisl5Qn9+vc=' 'sha256-tsxytWsKvO4s3RfYSLZACw7a4GFrVMQHLusEuRFvYnk=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' blob: https://vqocngalfxboticcmiwh.supabase.co; connect-src 'self' blob: data: https://vqocngalfxboticcmiwh.supabase.co wss://vqocngalfxboticcmiwh.supabase.co https://www.youtube.com; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>안다 아카이브</title>
 <!-- PWA: 홈 화면에 설치하면 주소창 없는 앱처럼 뜬다. manifest·sw.js·아이콘은 index.html과 같은 폴더에 둘 것. -->
@@ -2323,8 +2323,6 @@ textarea.inl-ta{width:100%;min-height:34px;max-height:160px;resize:none;overflow
      남은 버튼은 아이콘만 남긴다. 새로고침 표식도 숨긴다(당겨서 새로고침으로 충분). */
   .topbar .refresh{display:none;}
   .topbar #docsBtn,
-  .topbar #communityBtn,
-  .topbar #qBtn,
   .topbar #inboxBtn{display:none;}             /* 하단 탭 바에 이미 있음 */
   .topbar .navbtn{padding:0;width:34px;height:34px;justify-content:center;gap:0;flex:none;
     background:rgba(255,255,255,.14);border-radius:9px;}
@@ -2336,7 +2334,6 @@ textarea.inl-ta{width:100%;min-height:34px;max-height:160px;resize:none;overflow
      directoryBtn의 margin-left:auto 가 좌·우 두 덩어리를 가른다. */
   .topbar .brandwrap{order:0;}
   .topbar .navtoggle{order:1;}
-  .topbar #directoryBtn{order:2;margin-left:auto;}
     .topbar .mode{order:4;}
   .topbar .usermenu{order:5;}
   /* 계정: 프로필 사진 대신 메뉴 아이콘 (사진은 숨긴다) */
@@ -5143,22 +5140,15 @@ body.dark .kv2-sc.c4{ background:#333133; } body.dark .kv2-sc{ color:#EDEAEA; }
     <button class="navbtn navkypt" id="kyptBtn"><svg class="nbi"><use href="#i-book"/></svg><span class="nbt">KYPT</span></button>
     <div class="navmore-wrap" id="navMoreWrap"><button class="navbtn navmore-btn" id="navMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePop" title="다른 기능"><svg class="nbi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span class="nbt">더보기</span><span class="nav-badge" id="navMoreBadge" style="display:none">0</span></button><div class="navmore-pop" id="navMorePop" aria-label="다른 기능">
     <button class="navbtn" id="docsBtn"><svg class="nbi"><use href="#i-docs"/></svg><span class="nbt">문서</span></button>
-    <button class="navbtn" id="directoryBtn"><svg class="nbi"><use href="#i-users"/></svg><span class="nbt">회원</span></button>
-    <!-- ★세션 CK: 채팅·질문 게시판은 물리실 안 탭으로 합쳤다(상단에서 제거). 버튼은 배선을 남기려 숨겨 둔다. -->
-    <button class="navbtn" id="communityBtn" style="display:none"><svg class="nbi"><use href="#i-chat"/></svg><span class="nbt">채팅</span></button>
-    <button class="navbtn" id="qBtn" style="display:none"><svg class="nbi"><use href="#i-help"/></svg><span class="nbt">질문 게시판</span></button>
         <button class="navbtn" id="labBtn"><svg class="nbi"><use href="#i-lab"/></svg><span class="nbt">물리실</span></button>
-    <button class="navbtn" id="storyBtn"><svg class="nbi"><use href="#i-history"/></svg><span class="nbt">연혁</span></button>
     <button class="navbtn" id="toolsBtn" aria-haspopup="menu" title="도구 — 그래프 그리기 등, 떠 있는 창으로 열려요"><svg class="nbi"><use href="#i-tools"/></svg><span class="nbt">도구</span></button>
     <button class="navtoggle" id="searchToggle" aria-label="문서 검색" title="문서 검색">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/></svg>
     </button>
     <button class="navbtn" id="inboxBtn" title="쪽지 · 알림" aria-label="쪽지 · 알림"><svg class="nbi"><use href="#i-bell"/></svg><span class="nbt">쪽지 · 알림</span><span class="nav-badge" id="inboxBadge" style="display:none">0</span></button></div></div>
-    <button class="mode" id="modeBtn"><svg class="ic16"><use href="#i-moon"/></svg><span class="mode-t">야간</span></button>
     <div class="usermenu" id="usermenu">
       <div class="um-trigger" id="umTrigger">
-        <span id="userlabel"></span>
         <button class="usericon" id="usericon" aria-label="내 메뉴" title="내 메뉴">
           <svg class="ui-person" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-3.8 3.5-6 7.5-6s7.5 2.2 7.5 6"/></svg>
           <svg class="ui-menu" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -5173,12 +5163,6 @@ body.dark .kv2-sc.c4{ background:#333133; } body.dark .kv2-sc{ color:#EDEAEA; }
           <div class="um-theme" id="umTheme"><span>야간</span><span class="v3-seg sm" role="radiogroup" aria-label="밝기"><button type="button" role="radio" data-theme="light">밝게</button><button type="button" role="radio" data-theme="dark">야간</button></span></div>
           <a id="dropFeedback">의견 보내기</a>
           <a id="dropLogout" class="danger">로그아웃</a>
-          <!-- ★DS-7: 아래는 v3에서 설정 · 바닥 줄로 옮긴 예전 항목. 배선(onclick)이 남아 있어 요소는 숨겨 둔다 -->
-          <a data-go="directory" class="drop-mobile um-old">회원</a>
-          <a data-tool="menu" id="dropTools" href="#" class="um-old">도구</a>
-          <a data-go="password" class="um-old">비밀번호 변경</a>
-          <a id="dropFx" class="um-old">화면 효과</a>
-          <a data-go="devlog" id="dropDevlog" class="um-old">운영 일지</a>
         </div>
       </div>
     </div>
@@ -5192,7 +5176,7 @@ body.dark .kv2-sc.c4{ background:#333133; } body.dark .kv2-sc{ color:#EDEAEA; }
   </div>
 
   <nav class="botnav" id="botnav" aria-label="주요 메뉴">
-    <button class="bn-item" data-nav="main"><svg class="bn-ic"><use href="#i-book"/></svg>KYPT</button>
+    <button class="bn-item" data-nav="kypt"><svg class="bn-ic"><use href="#i-book"/></svg>KYPT</button>
     <button class="bn-item" data-nav="docs"><svg class="bn-ic"><use href="#i-docs"/></svg>문서</button>
     <button class="bn-item" data-bntools="1" id="bnTools" aria-haspopup="menu"><svg class="bn-ic"><use href="#i-tools"/></svg>도구</button>
     <button class="bn-item" data-nav="lab"><svg class="bn-ic"><use href="#i-lab"/></svg>물리실</button>
@@ -6179,8 +6163,6 @@ function canEdit(){ return can('doc_edit'); }
 function isAdmin(){ return myRank() >= ROLE_RANK.admin; }   // 서열(메시지 삭제 등) — 권한 매트릭스와 별개
 function renderUserbox(){
   const who = state.name || state.handle || (state.email ? state.email.split('@')[0] : '') || '회원';
-  /* ★인라인 style은 CSS를 이긴다 — 배경을 여기서 박지 말고 클래스에 맡긴다 (세션 R) */
-  $('#userlabel').innerHTML = `${escapeHtml(who)} 님 <span class="role-badge${state.role==='teacher'?' role-badge-teacher':''}">${escapeHtml(state.accountRole||state.role)}${mfaLocked()?' · 인증 필요':''}</span>`;
   $('#dropSystem').style.display = can('system_access') ? 'block' : 'none';   // ★DS-7: '운영' 하나 — 시스템 권한이 있으면 #//system(처리할 것)
   $('#dropAdmin').style.display = (isAdmin() && !can('system_access')) ? 'block' : 'none';   // 없고 운영진이면 #//admin(같은 목차 틀)
   const ui=$('#usericon');   // 계정 아이콘: 상시 내 프로필 사진(없으면 기본 아이콘)
@@ -6601,7 +6583,7 @@ function initBotnav(){
 function setBotnavActive(key){
   const k=String(key||'');
   let act='';
-  if(k==='' || k==='home' || k==='main' || k==='kypt' || k.startsWith('kypt/')) act='main';   // ★DS-7: 아래 메뉴 KYPT · 문서 · 도구 · 물리실 · 나
+  if(k==='' || k==='home' || k==='main' || k==='kypt' || k.startsWith('kypt/')) act='kypt';   // ★DS-9: 아래 메뉴 단추 이름과 같은 값으로
   else if(['me','password','fx','security','admin','health','system','feedback','feedback/review','devlog','inbox'].includes(k) || k.startsWith('system/') || k.startsWith('dm/')) act='me';
   else if(k==='directory' || k==='labmap' || k.startsWith('labmap/') || ['orders','audit','photos'].includes(k)) act='lab';
   else if(k==='docs')                                     act='docs';
@@ -6612,7 +6594,10 @@ function setBotnavActive(key){
     act='docs';                                           // 개별 문서 페이지 → '문서'
   document.querySelectorAll('.bn-item[data-nav]').forEach(b=>{
     b.classList.toggle('on', b.dataset.nav===act);
+    b.setAttribute('aria-current', b.dataset.nav===act ? 'page' : 'false');
   });
+  d9MarkTopNav(act);                            /* ★DS-9: 위 메뉴도 같은 판정으로 */
+  return act;
 }
 
 /* ================== 참여 넛지 (문서 편집 유도) ==================
@@ -6973,15 +6958,10 @@ async function loadFeatures(){
 /* 꺼진 모듈의 진입점(상단 네비·하단 탭·내 메뉴)을 화면에서 걷어낸다 */
 function applyFeatureNav(){
   const show=(el,on)=>{ if(el) el.style.display = on ? '' : 'none'; };
-  show($('#communityBtn'), false);      // ★CK: 물리실 안으로
-  show($('#qBtn'),         false);
   show($('#inboxBtn'),     featOn('inbox'));
-  show($('#directoryBtn'), featOn('directory'));
   show($('#labBtn'),       true);                  // ★DS-7: 물리실은 늘 보인다(세미나 · 채팅 · 질문 · 부원 · 기자재)
-  show($('#storyBtn'),     featOn('history'));
   show($('#kyptBtn'),      featOn('kypt'));
   show($('#toolsBtn'),     featOn('tools'));      // ★CY
-  show($('#dropTools'),    featOn('tools'));
   { const bt=document.getElementById('bnTools'); if(bt) bt.style.display = featOn('tools') ? '' : 'none'; }   // ★DE
   document.querySelectorAll('.bn-item[data-nav]').forEach(b=>{
     const need = ({ inbox:'inbox', 'lab/q':'questions' })[b.dataset.nav];   // ★DS-7: 물리실은 기자재가 있어 늘 보인다
@@ -15945,6 +15925,16 @@ async function renderSysSite(){
      리팩터링·테스트·내부 구조는 적지 않는다. 한두 줄로 끝낸다.
      새 항목은 맨 위에 넣는다. */
 const RELEASE_NOTES = [
+  { date:'2026-12-04', text:"[KYPT] 연구 화면에서 [← KYPT]를 누르면 이제 대문과 **같은 화면**이 열려요. 예전엔 대문과 다른 목록이 떠서 헷갈렸어요." },
+  { date:'2026-12-04', text:"[KYPT] 연구 화면의 탭이 주소에 남아요. 링크를 보내면 상대도 같은 탭이 열리고, 일지를 읽고 뒤로 가면 보던 탭으로 돌아와요." },
+  { date:'2026-12-04', text:"[화면] 단추 · 카드 · 탭을 누르면 눌린 느낌이 나고, 마우스를 올리면 살짝 떠요. 키보드로 옮겨 다닐 때만 초점 테두리가 보여요." },
+  { date:'2026-12-04', text:"[화면] 지금 보고 있는 메뉴가 위 · 아래 모두에 또렷하게 표시돼요. 안 쓰는 단추(채팅 · 질문 게시판 · 연혁 · 회원 · 야간)는 메뉴에서 뺐어요 — 연혁은 바닥 줄에, 회원은 물리실 [부원]에, 밝기는 [나] 메뉴에 있어요." },
+  { date:'2026-11-28', text:"[KYPT] 대문에 '오늘의 한 조각'이 생겼어요 — 날마다 바뀌는 질문 하나, 작년 오늘 내가 쓴 기록, 아직 안 읽은 문헌, 다른 팀이 공개한 기록 중 하나가 떠요. 그 아래 칸에 한 줄만 적고 Enter 하면 오늘 일지에 쌓여요." },
+  { date:'2026-11-28', text:"[KYPT] '내 기록'이 생겼어요(대문 맨 아래 줄). 내가 남긴 일지와 끝낸 일이 날짜별로 모이고, 작년 오늘 쓴 글을 다시 보여 줘요. 남과 견주는 숫자는 없어요." },
+  { date:'2026-11-28', text:"[KYPT] 연구 화면에 '팀 메모'(늘 봐야 할 한 줄)와 '보드' 탭이 생겼어요. 보드는 문헌과 자료를 아직 안 읽음 · 읽었는데 안 중요 · 읽었는데 중요 세 칸으로 나눠요. 사람마다 따로고, 남의 보드는 '렌즈'로 읽기만 돼요." },
+  { date:'2026-11-28', text:"[KYPT] 연구 스케줄 제출과 연구 윤리 다짐이 생겼어요. 운영진이 켜기 전까지는 지금처럼 그냥 쓸 수 있어요." },
+  { date:'2026-11-28', text:"[KYPT] 글마다 '팀 공간 / 동아리 공개'를 고를 수 있어요. 지금까지 쓴 글은 모두 그대로 동아리 공개로 남아요." },
+  { date:'2026-11-28', text:"[AI] AI 연구 도우미가 준비됐어요 — 문헌 요약 · 일지 요약본 · 연구 방향 제안 · 참고 자료 찾기 · 발표 준비 묻기. 아직 꺼져 있고, 켜면 쓴 기록이 모두에게 보여요. 대신 써 주는 기능은 없어요." },
   { date:'2026-11-26', text:"[화면] 위 메뉴가 KYPT · 문서 · 도구 · 물리실과 알림 · 나로 줄었어요. 설정(프로필 · 알림 · 화면 · 계정)과 운영은 각각 한 화면에 왼쪽 목차로 모였고, 고치면 바로 저장돼요. 연혁 · 업데이트 소식은 맨 아래 한 줄에 있어요." },
   { date:'2026-11-26', text:"[KYPT] 연구 스케줄이 '연구 흐름'으로 바뀌었어요 — 단계마다 계획 구간을 겹쳐 두거나 '다시 봄'으로 돌아갈 수 있고, 중간 점검이 날짜에 점으로 찍혀요. 주차 칸은 한 줄로 줄였어요." },
   { date:'2026-11-26', text:"[의견] '나' 메뉴나 맨 아래에서 언제든 의견을 보낼 수 있어요. 보던 화면과 지나온 길이 같이 가서(뺄 수 있어요) 운영진이 그 상황을 그대로 다시 볼 수 있어요." },
@@ -17768,17 +17758,13 @@ const KYPT_SEED = [
 const KYPT_STATUS = { idle:'대기', doing:'연구 중', review:'검토', done:'마무리' };
 /* ★사용자 결정 재조정(세션 AU): 날짜를 다시 쓴다. 기준은 KYPT 본선 2월 1일.
    시즌은 7월에 시작해 이듬해 2월에 끝난다 — 그래서 월 탭이 7…12, 1, 2 순서다. */
-const KYPT_MONTHS = [7,8,9,10,11,12,1,2];
 const KYPT_GOAL_MONTH = 2;
 function kyptSeasonEnd(){                       // 다음(또는 올해) 2월 1일
   const now=new Date(); const y=now.getFullYear();
   const feb=new Date(y, 1, 1);
   return (now <= feb) ? feb : new Date(y+1, 1, 1);
 }
-function kyptDday(){
-  const days = Math.ceil((kyptSeasonEnd() - new Date(new Date().toDateString()))/86400000);
-  return days > 0 ? 'D-'+days : (days === 0 ? 'D-day' : '');
-}
+/* ★DS-9 삭제: 예전 KYPT 목록의 D-day — 대문 [오늘] 칸이 보여 준다 */
 function kyptMonthOf(iso){ const d=new Date(iso); return isNaN(d)?null:(d.getMonth()+1); }
 const KYPT_KINDS  = { prior:'선행 연구', paper:'논문·자료', video:'실험 영상', tool:'도구·장비', etc:'그 밖' };
 const KYPT_NOTE_COLORS = 5;
@@ -17790,9 +17776,7 @@ let _kyptNo92 = false;      // 저장소를 못 읽어 시드로 그리고 있�
 let _kyptEmpty = false;     // ★저장소는 읽히는데 문제 행이 없는 상태 — 시드에 id가 없어 저장이 전부 실패한다(세션 AQ 사고)
 let _kyptYear = null;       // 지금 보고 있는 연도
 let _kyptTab = 'body';      // 상세 화면의 서브탭
-let _kyptMonth = null;      // 수정 내역을 거를 월 (null = 전체)
 let _kyptMsAll = null;      // 연도 전체의 단계별 마감일 (목록 화면용)
-let _kyptMsPid = null;      // 목록 오른쪽 일정표가 보여 주는 문제
 
 /* ================== KYPT 연구 기간 알림 (푸시 · 106 · 세션 BO) ==================
    개인 스위치 [연구 기간 알림]을 켜면: 알림 권한 → sw.js 등록 → pushManager.subscribe(VAPID) → push_subscriptions에 저장 → push_prefs.kypt_nudge=true.
@@ -18085,71 +18069,10 @@ function kyptNoteOk(){
 }
 
 /* ---------------- 목록 화면 ---------------- */
-async function renderKyptPage(){
-  const _nav=_navSeq;
-  const c = await loadKypt();
-  await kyptLoadPeople();                 // ★목록에도 참여자 이름이 나온다 (없으면 전부 '회원'으로 떨어진다)
-  if(_nav!==_navSeq) return;
-  if(_kyptYear==null || !c.years.some(r=>Number(r.year)===Number(_kyptYear))) _kyptYear = Number(c.years[0].year);
-  if(featOn('kypt_v2')) await loadKyptFeed(_kyptYear, true);          // 이번 주 활동 + 안 읽음 (94)
-  if(featOn('kypt_v2')) await loadKyptMilestones(true);              // 단계별 마감일 (101)
-  await loadPushPref();                                              // 연구 기간 알림 스위치 상태 (106)
-  asgBadgeRefresh();                                                 // ★115: 안 낸 과제
-  if(_nav!==_navSeq) return;
-  if(featOn('kypt_v2')) kv2Digest();                                    // 쪽지함 묶음 (95) — 세션당 1회, 서버가 20시간 규칙
-  if(_nav!==_navSeq) return;
-  const yrow = kyptYearRow(_kyptYear) || {};
-  const list = kyptProblemsOf(_kyptYear);
-  const picked = list.filter(p=>p.is_kypt);
-  const mine = list.filter(p=>kyptIsMine(p.id));
-  const strip = list.map(p=>{
-    const m = kyptMembersOf(p.id).length;
-    const cls = ['kp-cell', m?'on':'', kyptIsMine(p.id)?'mine':'', p.is_kypt?'':'out'].filter(Boolean).join(' ');
-    return `<a class="${cls}" href="#//kypt/${_kyptYear}/${p.no}" title="${escapeAttr(p.no+'. '+p.title)}">${p.no}</a>`;
-  }).join('');
-  $('#doc').innerHTML=`<div class="kypt-wrap">
-    <div class="doc-head"><h1>KYPT</h1>
-      ${kyptAdminish()?`<button class="ch-act" id="kyptManageBtn" style="margin-left:auto">KYPT 관리</button>`:''}
-    </div>
-    <div class="kp-top">
-      <select class="kp-year" id="kyptYearSel" aria-label="연도 선택">
-        ${c.years.map(r=>`<option value="${r.year}"${Number(r.year)===Number(_kyptYear)?' selected':''}>${escapeHtml(r.title||(r.year+''))}</option>`).join('')}
-      </select>
-      ${yrow.locked?`<span class="kp-lock">${ic('lock')} 읽기 전용</span>`:''}
-      <a class="kp-src" href="${escapeAttr(yrow.source_url || KYPT_SEED_YEAR.source_url)}" target="_blank" rel="noopener">공식 문제 원문</a>
-      <span class="kp-months" id="kyptMonths">${KYPT_MONTHS.map(m=>{
-        const cls=[m===_kyptMonth?'on':'', m===(new Date().getMonth()+1)?'now':'', m===KYPT_GOAL_MONTH?'goal':''].filter(Boolean).join(' ');
-        return `<button class="kp-m ${cls}" data-m="${m}" title="${m}월의 수정 내역만">${m}</button>`;
-      }).join('')}</span>
-      <span class="kp-dday" title="KYPT 본선 2월 1일까지">${escapeHtml(kyptDday())}</span>
-    </div>
-    <p class="kp-note">문제 <b>${list.length}</b>개 · KYPT 채택 <b>${picked.length}</b>개 · 내가 맡은 문제 <b>${mine.length}</b>개.
-      문제별 연구 기록과 단계별 마감은 여기에 남깁니다.</p>   ${/* ★CP-8: CP-7 수치 띠는 사용자 요청으로 뺐다 — 원래 한 줄 안내로 */''}
-    ${kyptSaveHint()}
-    ${kv2MyProblemsHtml(list)}
-    ${kyptNudgeCardHtml(mine.length)}
-    <div class="kp-strip">${strip}</div>
-    <div class="kp-main">
-      <div class="kp-list">${list.map(kyptRowHtml).join('')}</div>
-      ${featOn('kypt_v2') ? `<aside class="kp-side">${kv2MsPanelHtml(list)}${kv2FeedBlockHtml(_kyptYear)}</aside>` : ''}
-    </div>
-  </div>`;
-  const ms=$('#kv2MsPick');
-  if(ms) ms.onchange=()=>{ _kyptMsPid=Number(ms.value)||null; renderKyptPage(); };
-  kyptNudgeBind();                                                      // ★세션 BO: 연구 기간 알림 스위치
-  document.querySelectorAll('.kv2-msmore[data-msgo]').forEach(a=>{        // ★세션 BK: 현황 탭으로 가서 마감 구역을 연다
-    a.onclick=()=>{ const pid=Number(a.dataset.msgo); _kv2OpenMs=pid; try{ localStorage.setItem(kv2TabKey(pid), 'status'); }catch(e){ /* 저장소 불가 */ } };
-  });
-  const mw=$('#kyptMonths');
-  if(mw) mw.querySelectorAll('.kp-m').forEach(b=>{
-    b.onclick=()=>{ const m=Number(b.dataset.m); _kyptMonth = (_kyptMonth===m ? null : m); renderKyptPage(); };
-  });
-  const sel=$('#kyptYearSel');
-  if(sel) sel.onchange=()=>{ _kyptYear=Number(sel.value); renderKyptPage(); };
-  ddFromSelect(sel, { label:'연도', icon:'calendar', title:'KYPT 연도' });   // ★CP-7 고르기 단추
-  const mb=$('#kyptManageBtn'); if(mb) mb.onclick=openKyptManager;
-  kyptBindSeedBtn();
-}
+/* ★DS-9: renderKyptPage(예전 KYPT 목록)는 삭제했다.
+   대문(renderKyptHome)이 같은 것을 더 잘 보여 주는데 주소만 둘이라, 연구 화면에서 [← KYPT]를
+   누르면 대문과 다른 화면이 떠 "다른 게 뜬다"는 신고가 있었다. 이제 두 주소가 한 화면을 가리킨다.
+   이 화면에만 있던 것(연도 고르기 · 공식 원문 · KYPT 관리 · 연구 기간 알림 · 시드)은 대문으로 옮겼다. */
 /* ★빈 저장소에 시드를 넣는다 (owner/admin). SQL 재실행과 같은 결과 — RLS는 운영진만 통과시킨다. */
 function kyptBindSeedBtn(){
   const b=$('#kyptSeedBtn'); if(!b) return;
@@ -18171,20 +18094,7 @@ function kyptBindSeedBtn(){
     }
   };
 }
-function kyptRowHtml(p){
-  const mem = kyptMembersOf(p.id);
-  const who = mem.length ? mem.map(m=>escapeHtml(kyptName(m.uid))).join(' · ') : '아직 배정 안 됨';
-  return `<a class="kp-row${kyptIsMine(p.id)?' mine':''}${p.is_kypt?'':' out'}" href="#//kypt/${p.year}/${p.no}">
-    <span class="kp-no">${p.no}</span>
-    <span class="kp-body">
-      <span class="kp-title">${escapeHtml(p.title)}${p.title_ko?`<span class="kp-ko">${escapeHtml(p.title_ko)}</span>`:''}${p.is_kypt?'':'<span class="kp-tag">KYPT 미채택</span>'}${
-        (featOn('kypt_v2') && kv2Unread(p.id)) ? `<span class="kv2-new" title="내가 마지막으로 본 뒤의 변화">새 ${kv2Unread(p.id)}</span>` : ''}</span>
-      <span class="kp-sum">${escapeHtml(p.summary||'')}</span>
-      <span class="kp-who">${who}</span>
-    </span>
-    <span class="kp-st ${KYPT_STATUS_CLS[p.status]||KYPT_STATUS_CLS.idle}">${KYPT_STATUS[p.status]||KYPT_STATUS.idle}</span>
-  </a>`;
-}
+/* ★DS-9 삭제: 예전 KYPT 목록의 한 줄 — 대문의 문제 격자가 대신한다 */
 function kyptName(uid){
   const m = (window.__kyptPeople||[]).find(x=>x.id===uid);
   return m ? (m.name || m.handle || '회원') : '회원';
@@ -18212,7 +18122,7 @@ async function renderKyptProblem(year, no){
   const mem = kyptMembersOf(p.id);
   const yrow = kyptYearRow(p.year) || {};
   $('#doc').innerHTML=`<div class="kypt-wrap kp-detail">
-    <a class="kp-back" href="#//kypt">← ${escapeHtml(yrow.title||('KYPT '+p.year))}</a>
+    <a class="kp-back" href="#//kypt/${p.year}">← ${escapeHtml(yrow.title||('KYPT '+p.year))}</a>
     <div class="doc-head"><h1><span class="kp-no big">${p.no}</span> ${escapeHtml(p.title)}</h1></div>
     <p class="kp-en">${escapeHtml(p.title_ko||'')}${p.title_ko?' · ':''}<a class="kp-src" href="${escapeAttr(kyptSourceUrl(p))}" target="_blank" rel="noopener">공식 문제 원문 ↗</a></p>
     ${kyptStmtHtml(p)}
@@ -18463,7 +18373,7 @@ async function openKyptManager(){
     }
     if(!!yrow.locked !== lock) await sb.from('kypt_years').update({ locked: lock }).eq('year', _kyptYear);
     close(); toast('저장했어요.');
-    await loadKypt(true); renderKyptPage();
+    await loadKypt(true); renderKyptHome();
   };
 }
 
@@ -18523,6 +18433,7 @@ let _kv2Err = null;
 let _kv2SaveTimers = {};  // "entry:key" → timeout
 let _kv2Base = {};        // "entry:key" → 마지막으로 서버와 일치했던 값 (낙관적 잠금의 기준)
 
+let _kv2TabWanted = null;        /* ★DS-9: 주소(#//kypt/y/no/t/<탭>)가 고른 탭 — 한 번 쓰고 비운다 */
 function kv2TabKey(pid){ return 'anda_kypt_tab:'+pid; }
 function kv2DraftKey(eid, key){ return 'anda_kypt_draft:'+eid+':'+key; }
 function kv2ProblemHash(p){ return '#//kypt/'+p.year+'/'+p.no; }
@@ -18594,8 +18505,12 @@ async function renderKyptProblemV2(year, no){
   const mem = kyptMembersOf(p.id);
   const yrow = kyptYearRow(p.year) || {};
   let tab = 'status';
-  try{ tab = localStorage.getItem(kv2TabKey(p.id)) || 'status'; }catch(e){ /* 저장소 불가 — 기본 탭 */ }
-  if(!['status','entries','assets','refkit','notes','feedback'].includes(tab)) tab='status';
+  /* ★DS-9: 주소에 적힌 탭이 가장 세다 — 링크로 보낸 탭 · 새로고침 · 뒤로 가기가 모두 맞는다.
+     주소에 없으면 이 기기가 기억한 탭, 그것도 없으면 현황. */
+  if(_kv2TabWanted){ tab = _kv2TabWanted; _kv2TabWanted = null; }
+  else { try{ tab = localStorage.getItem(kv2TabKey(p.id)) || 'status'; }catch(e){ /* 저장소 불가 — 기본 탭 */ } }
+  if(!KV2_TABS.includes(tab)) tab='status';
+  kv2SyncHash(p, tab);
   /* ★DS-4: 새 글 표시 — 읽음 처리(kypt_mark_read) 전에 지난번 본 시각을 받아 둔다. 없으면 14일 기준. */
   try{
     const rs=await sb.from('kypt_reads').select('last_seen_at').eq('problem_id', p.id).eq('uid', (state.user&&state.user.id)||'').maybeSingle();
@@ -18607,7 +18522,7 @@ async function renderKyptProblemV2(year, no){
   try{ sb.rpc('kypt_mark_read', { p_problem: p.id }); }catch(e){ /* 94 미적용 — 안 읽음 없음 */ }   // 열었으니 읽었다
   if(_kv2Feed[p.year] && _kv2Feed[p.year].unread) _kv2Feed[p.year].unread[String(p.id)] = 0;
   $('#doc').innerHTML=`<div class="kypt-wrap kp-detail kv2">
-    <a class="kp-back" href="#//kypt">← ${escapeHtml(yrow.title||('KYPT '+p.year))}</a>
+    <a class="kp-back" href="#//kypt/${p.year}">← ${escapeHtml(yrow.title||('KYPT '+p.year))}</a>
     <div class="doc-head"><h1><span class="kp-no big">${p.no}</span> ${escapeHtml(p.title)}</h1></div>
     <p class="kp-en">${escapeHtml(p.title_ko||'')}${p.title_ko?' · ':''}<a class="kp-src" href="${escapeAttr(kyptSourceUrl(p))}" target="_blank" rel="noopener">공식 문제 원문 ↗</a></p>
     ${kyptStmtHtml(p)}
@@ -18624,10 +18539,10 @@ async function renderKyptProblemV2(year, no){
       <button class="kp-tab${tab==='entries'?' on':''}" data-kt="entries">연구일지 ${newN?`<span class="kw-new">새 글 ${newN}</span>`:`<span class="kv2-cnt">${ws.entries.length}</span>`}</button>
       <button class="kp-tab${tab==='assets'?' on':''}" data-kt="assets">자료함 <span class="kv2-cnt">${ws.assets.length}</span></button>
       <button class="kp-tab${tab==='refkit'?' on':''}" data-kt="refkit">레퍼런스 키트${_kr[p.id]&&!_kr[p.id].err?` <span class="kv2-cnt">${_kr[p.id].refs.length}</span>`:''}</button>
+      <button class="kp-tab${tab==='board'?' on':''}" data-kt="board">보드</button>
       <button class="kp-tab${tab==='notes'?' on':''}" data-kt="notes">끄적</button>
       <button class="kp-tab${tab==='feedback'?' on':''}" data-kt="feedback">피드백${
         (ws.comments||[]).filter(c=>!c.parent_id && !c.resolved_at).length?` <span class="kv2-cnt">${(ws.comments||[]).filter(c=>!c.parent_id && !c.resolved_at).length}</span>`:''}</button>
-      <span class="kv2-soon" title="다음 단계에서">가설 · 아이디어 · 토론</span>
       <span class="kp-tabind noanim" aria-hidden="true"></span>
     </div>
     <div class="kw-tools">${featOn('tools')?`<div class="kw-toclab">연구 도구</div><button type="button" class="kw-mini" id="kwToolsBtn">도구 열기</button>`:''}
@@ -18641,6 +18556,7 @@ async function renderKyptProblemV2(year, no){
     const cur=tabs.findIndex(x=>x.classList.contains('on')); const nxt=tabs.indexOf(b);
     if(dir===undefined) dir = nxt>cur ? 1 : nxt<cur ? -1 : 0;
     try{ localStorage.setItem(kv2TabKey(p.id), b.dataset.kt); }catch(e){ /* 저장소 불가 — 탭 기억만 포기 */ }
+    kv2SyncHash(p, b.dataset.kt);                                      /* ★DS-9: 주소도 같이 */
     tabs.forEach(x=>{ x.classList.toggle('on', x===b); x.setAttribute('aria-selected', x===b?'true':'false'); x.tabIndex = x===b ? 0 : -1; });
     kv2MoveTabInd(); kv2ScrollTab(b);
     const pane=$('#kv2Pane');
@@ -18752,8 +18668,9 @@ function kv2RenderPane(p, tab, canEd){
   if(tab==='status'){ kv2RenderStatus(p, pane, canEd); return; }
   if(tab==='assets'){ kv2RenderAssets(p, pane, canEd); return; }
   if(tab==='refkit'){ kv2RenderRefkit(p, pane, canEd); return; }
-  if(tab==='notes'){ kv2RenderScribbles(p, pane, canEd); return; }
-  if(tab==='feedback'){ kv2RenderFeedbackTab(p, pane, canEd); return; }
+  if(tab==='board'){ d8RenderBoard(p, pane, canEd); return; }                       /* ★DS-8: 세 칸 보드 */
+  if(tab==='notes'){ kv2RenderScribbles(p, pane, canEd); if(d8On('kypt.archive_tabs_on')) d8ArchiveLock(pane, '끄적'); return; }
+  if(tab==='feedback'){ kv2RenderFeedbackTab(p, pane, canEd); if(d8On('kypt.archive_tabs_on')) d8ArchiveLock(pane, '피드백'); return; }
   kv2RenderEntries(p, pane, canEd);
 }
 
@@ -18973,7 +18890,7 @@ function kv2RenderEntries(p, pane, canEd){
         <span class="kp-date">${kv2Fmt(e.created_at)}</span>
         <span class="kv2-stage ${KYPT_STAGE_CLS[e.stage]||''}">${KYPT_STAGES[e.stage]||''}</span>
         <span class="kv2-title">${escapeHtml(e.title||'(제목 없음)')}${kwIsNew(e, p.id)?'<span class="kw-new">새 글</span>':''}</span>
-        <span class="kv2-meta">${escapeHtml(kyptName(e.created_by))} · ${filled(e)}/5${kv2AttachCount(p.id,e.id)?` · ${kIc('k-link')}${kv2AttachCount(p.id,e.id)}`:''}${
+        <span class="kv2-meta">${d8VisChip(e)}${escapeHtml(kyptName(e.created_by))} · ${filled(e)}/5${kv2AttachCount(p.id,e.id)?` · ${kIc('k-link')}${kv2AttachCount(p.id,e.id)}`:''}${
           kv2OpenCount(p.id,'entry',e.id)?` · <span class="kv2-fbn">${kIc('k-comment')}${kv2OpenCount(p.id,'entry',e.id)}</span>`:''}${
           (ws.reviews||[]).some(r=>Number(r.entry_id)===Number(e.id)&&r.status==='open')?' · <span class="kv2-rvn">검토 요청 중</span>':''}</span>
       </a>`).join('')}</div>`
@@ -19542,25 +19459,7 @@ function kv2FeedRowHtml(it, withProblem){
 /* 목록 화면 상단 "이번 주" */
 /* 수정 내역 — 오른쪽 구석, 최대 5개. 월 탭을 고르면 그 달만 (사용자 결정, 세션 AU) */
 const KYPT_FEED_MAX = 5;
-function kv2FeedBlockHtml(year){
-  const f=_kv2Feed[year]; if(!f) return '';
-  const weekAgo = Date.now() - 7*86400000;
-  const items = f.items
-    .filter(it => _kyptMonth ? kyptMonthOf(it.at)===_kyptMonth : new Date(it.at).getTime() > weekAgo)
-    .slice(0, KYPT_FEED_MAX);
-  if(!items.length && _kv2No94) return kyptAdminish() ? `<p class="ch-note">활동 피드를 쓰려면 <code>94_kypt_status.sql</code>을 실행하세요.</p>` : '';
-  const label = _kyptMonth ? `${_kyptMonth}월 수정 내역` : '최근 수정 내역';
-  return `<div class="kv2-week"><div class="kv2-wh">${label} <span class="kv2-cnt">${items.length}</span></div>
-    ${items.length ? items.map(it=>kv2FeedRowHtml(it, true)).join('')
-      : `<p class="muted" style="margin:6px 0 0">${_kyptMonth?'이 달엔 움직임이 없었어요.':'이번 주엔 아직 움직임이 없어요.'}</p>`}
-  </div>`;
-}
-/* ---------------- 날짜 고르개 (세션 BG) ----------------
-   브라우저 기본 date 입력은 기기마다 생김새가 딴판이고(크롬은 mm/dd/yyyy, 사파리는 다이얼)
-   글꼴·색도 우리가 못 쥔다. 그래서 직접 그린다.
-   · 값은 늘 'YYYY-MM-DD' 문자열. 비어 있으면 '미정'.
-   · 열면 값이 있는 달, 없으면 이번 달. **기본 선택은 오늘.**
-   · 쓰는 곳: 일지 날짜 · 끄적 날짜 · 단계별 마감 · 할 일 기한 */
+/* ★DS-9 삭제: 예전 KYPT 목록의 오른쪽 수정 내역 — 대문의 [팀 소식]이 대신한다 */
 function kToday(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function kDateLabel(v){
   if(!v) return '미정';
@@ -19662,48 +19561,8 @@ function kv2MsOf(pid){
     return row;
   });
 }
-function kv2MsPanelHtml(list){
-  if(_kyptMsAll===null){
-    return kyptAdminish() ? `<div class="kv2-week"><p class="ch-note" style="margin:0">단계별 마감일을 쓰려면 <code>101_kypt_milestones.sql</code>을 실행하세요.</p></div>` : '';
-  }
-  const mine=list.filter(p=>kyptIsMine(p.id));
-  const pool=(mine.length?mine:list).filter(p=>p.id!=null);
-  if(!pool.length) return '';
-  if(_kyptMsPid==null || !pool.some(p=>Number(p.id)===Number(_kyptMsPid))) _kyptMsPid=Number(pool[0].id);
-  const p=pool.find(x=>Number(x.id)===Number(_kyptMsPid));
-  const rows=kv2MsOf(p.id);
-  const next=rows.find(r=>!r.done && kv2Dday(r.due)!==null && kv2Dday(r.due)>=0);
-  return `<div class="kv2-ms">
-    <div class="kv2-wh">단계별 마감</div>
-    ${pool.length>1?`<select class="kp-stsel kv2-mspick" id="kv2MsPick" aria-label="문제 고르기">${
-      pool.map(x=>`<option value="${x.id}"${Number(x.id)===Number(p.id)?' selected':''}>${x.no}. ${escapeHtml(x.title_ko||x.title)}</option>`).join('')}</select>`
-      :`<div class="kv2-msp">${p.no}. ${escapeHtml(p.title_ko||p.title)}</div>`}
-    <ol class="kv2-mslist">${rows.map((r,i)=>{
-      const n=kv2Dday(r.due);
-      const cls=[r.done?'done':'', (next && next.kind===r.kind)?'now':'', (!r.done && n!==null && n<0)?'late':''].filter(Boolean).join(' ');
-      return `<li class="kv2-msrow ${cls}">
-        <span class="kv2-msdot">${r.done?kIc('k-tick'):''}</span>
-        <span class="kv2-mstxt"><b>${escapeHtml(r.label)}</b>
-          <span class="kv2-msdue">${r.due?escapeHtml(String(r.due).slice(5)):'날짜 미정'}</span></span>
-        <span class="kv2-msd">${r.done?'끝':escapeHtml(kv2DdayText(r.due))}</span>
-      </li>`; }).join('')}</ol>
-    <a class="kv2-msmore" href="#//kypt/${p.year}/${p.no}" data-msgo="${p.id}">현황에서 날짜 정하기 →</a>
-  </div>`;
-}
-
-/* 상단의 아주 작은 바로가기 — 내가 맡은 문제 */
-function kv2MyProblemsHtml(list){
-  const mine = list.filter(p=>kyptIsMine(p.id));
-  if(!mine.length) return '';
-  return `<div class="kp-mine">내가 연구하고 있는 ${mine.map(p=>
-    `<a href="#//kypt/${p.year}/${p.no}">${p.no}. ${escapeHtml(p.title_ko || p.title)}</a>`).join('')}</div>`;
-}
-
-/* ================== ★세션 DS-4: KYPT 연구 노트 — 시즌 · R&E 주차 · 대문 ==================
-   · 1주차 시작일과 단계 이름은 운영진이 [시즌 설정]에서 고친다(app_settings 'kypt_season' — 쓰기는 서버 정책이 운영진만).
-     설정이 없으면 1주차 = (본선 연도 - 1)년 9월 1일, 단계 = 문제 이해 · 정성적 분석 · 정량적 분석 · PPT 준비 · 발표 연습.
-   · 팀끼리 견주는 장치(팀별 활동 막대 · 순위 · 연속 기록)는 넣지 않는다 — 사용자 결정(꾸며낸 기록을 부추길 수 있다).
-   · 주차 목표 · 중간 점검은 140_kypt_weekly.sql. 없으면 그 칸만 숨고(운영진에겐 파일명) 나머지는 그대로 돈다(규칙 13). */
+/* ★DS-9 삭제: 예전 KYPT 목록의 오른쪽 일정표 — 대문의 [이번 주 마감]과 연구 흐름이 대신한다 */
+/* ★DS-9 삭제: 예전 KYPT 목록의 내 문제 줄 — 대문의 [이어서 하기]가 대신한다 */
 const KYPT_STAGE_DEFAULT = [
   ['understand', '문제 이해'],
   ['qual',       '정성적 분석'],
@@ -20152,7 +20011,8 @@ function kyptHomeOn(){ return featOn('kypt') && !isTeacher(); }
 async function renderKyptHome(){
   const _nav=_navSeq;
   const safe=(pr, fb)=>Promise.resolve(pr).catch(()=>fb);
-  await Promise.all([safe(loadKypt(), null), safe(kyptLoadPeople(), []), safe(loadKyptSeason(), null), safe(loadKyptMilestones(), null)]);
+  await Promise.all([safe(loadKypt(), null), safe(kyptLoadPeople(), []), safe(loadKyptSeason(), null),
+                     safe(loadKyptMilestones(), null), safe(loadPushPref(), null)]);   /* ★DS-9 */
   if(_nav!==_navSeq) return;
   const c=_kyptCache;
   const year = (_kyptYear!=null && c.years.some(r=>Number(r.year)===Number(_kyptYear))) ? Number(_kyptYear) : Number(c.years[0].year);
@@ -20162,6 +20022,10 @@ async function renderKyptHome(){
   const me = (state.user&&state.user.id)||'';
   const mine = list.filter(p=>kyptIsMine(p.id));
   const feed = await safe(loadKyptFeed(year), { items:[], unread:{} });
+  if(featOn('kypt_v2')) kv2Digest();            /* ★DS-9: 쪽지함 주간 묶음 — 예전 목록 화면이 부르던 것을 대문이 이어받음 */
+  await safe(d8LoadSettings(), null);                                   /* ★DS-8 */
+  await safe(d8HomePrepare(list, mine), '');                            /* ★DS-8: 오늘의 한 조각 */
+  if(_nav!==_navSeq) return;
   /* 내 할 일 — 열린 것, 담당이 나(담당 없으면 내가 만든 것) */
   let myTodos=null;
   try{
@@ -20203,6 +20067,18 @@ async function renderKyptHome(){
     for(let i=0;i<10;i++){ out.push(y+'-'+String(m).padStart(2,'0')); if(out[out.length-1]>=e) break; m++; if(m>12){ m=1; y++; } } return out; })();
   const spanDays = end ? Math.max(1, kwDayNum(end)-kwDayNum(kwWeek1(year))) : 1;
   const pct = Math.max(0, Math.min(100, Math.round((kwDayNum(today)-kwDayNum(kwWeek1(year)))/spanDays*100)));
+  /* ★DS-9: 예전 KYPT 목록에만 있던 줄 — 연도 고르기 · 공식 원문 · 관리 */
+  const yearSel = (c.years.length>1)
+    ? `<select class="kp-year" id="khYearSel" aria-label="연도 고르기">${c.years.map(r=>
+        `<option value="${r.year}"${Number(r.year)===year?' selected':''}>${escapeHtml(r.title||(r.year+''))}</option>`).join('')}</select>`
+    : `<span class="kh-yearone">${escapeHtml(String(year))}</span>`;
+  const headRow = `<div class="kh-headrow">
+      ${yearSel}
+      ${yrow.locked?`<span class="kp-lock">${ic('lock')} 읽기 전용</span>`:''}
+      <a class="kp-src" href="${escapeAttr(yrow.source_url || KYPT_SEED_YEAR.source_url)}" target="_blank" rel="noopener">공식 문제 원문</a>
+      <span class="kh-spacer"></span>
+      ${kyptAdminish()?`<button type="button" class="kh-mini" id="khManageBtn">KYPT 관리</button>`:''}
+    </div>`;
   const todayHtml = `<section class="kh-card kh-today" aria-label="오늘">
       <div class="kh-tleft">
         <div class="kh-eyebrow">${escapeHtml(yrow.title || ('KYPT '+year))}</div>
@@ -20286,13 +20162,17 @@ async function renderKyptHome(){
           <span class="kh-trow kh-tfoot">${khFaces(kyptMembersOf(p.id).map(m=>m.uid), 4)}${mine1?'<span class="kh-tag">내 연구</span>':''}</span>
         </a>`; }).join('') || '<p class="kh-dim">해당하는 문제가 없어요.</p>'}</div>
     </section>`;
-  const links = [['#//archive','아카이브 대문', true], ['#//docs','문서', true], ['#//directory','회원', featOn('directory')],
+  const links = [['#//kypt/me','내 기록', true], ['#//archive','아카이브 대문', true], ['#//docs','문서', true], ['#//directory','회원', featOn('directory')],
                  ['#//lab','물리실', featOn('community') || isOwner()], ['#//story','연혁', featOn('history')], ['#//inbox','쪽지함', featOn('inbox')]].filter(x=>x[2]);
   $('#doc').innerHTML = `<div class="kh">
+      ${headRow}
+      ${kyptSaveHint()}
       ${todayHtml}
+      ${d8HomeDailyHtml(mine)}
       ${contHtml}
       <div class="kh-two">${todoHtml}${newsHtml}</div>
       ${gridHtml}
+      ${kyptNudgeCardHtml(mine.length)}
       <footer class="kh-foot">
         <nav class="kh-links" aria-label="다른 기능">${links.map(([h,l])=>`<a href="${h}">${escapeHtml(l)}</a>`).join('')}${featOn('tools')?'<button type="button" class="kh-linkbtn" id="khTools">도구</button>':''}</nav>
       </footer>
@@ -20303,8 +20183,15 @@ async function renderKyptHome(){
   ensureCovers(uids).then(()=>applyCovers(root));
   root.querySelectorAll('[data-khf]').forEach(b=>{ b.onclick=()=>{ _khFilter=b.dataset.khf; renderKyptHome(); }; });
   const sb2=root.querySelector('#khSeasonBtn'); if(sb2) sb2.onclick=()=>openKyptSeason(year);
+  const ys=root.querySelector('#khYearSel');                             /* ★DS-9 */
+  if(ys){ ys.onchange=()=>{ goHash('#//kypt/'+Number(ys.value)); };
+          ddFromSelect(ys, { label:'연도', icon:'calendar', title:'KYPT 연도' }); }
+  const mgb=root.querySelector('#khManageBtn'); if(mgb) mgb.onclick=openKyptManager;
+  kyptBindSeedBtn();
+  kyptNudgeBind();
   const tb=root.querySelector('#khTools'); if(tb) tb.onclick=(ev)=>{ ev.stopPropagation(); openToolsMenu(tb); };
   kwBindCheers(root, null, ()=>newsReact, (next)=>{ newsReact=next; });
+  d8HomeBind(root);                                                     /* ★DS-8: 오늘의 한 조각 · 한 줄 기록 */
   const inp=root.querySelector('#khTodoIn');
   if(inp) inp.addEventListener('keydown', async(ev)=>{
     if(ev.key!=='Enter' || ev.isComposing) return; ev.preventDefault();
@@ -22515,7 +22402,6 @@ async function renderLab(){
       ${(featOn('community')||isOwner())?`<button class="kp-tab${tab==='seminar'?' on':''}" data-lt="seminar" aria-keyshortcuts="1">${ic('calendar')}세미나<span class="lt-n" id="ltnSem" hidden></span></button>
       <button class="kp-tab${tab==='chat'?' on':''}" data-lt="chat" aria-keyshortcuts="2">${ic('chat')}채팅</button>`:''}
       ${featOn('questions')?`<button class="kp-tab${tab==='q'?' on':''}" data-lt="q" aria-keyshortcuts="3">${ic('help')}질문<span class="lt-n warn" id="ltnQ" hidden></span></button>`:''}
-      <span class="kv2-soon">과제는 준비 중</span>
       <span class="kp-tabind" aria-hidden="true"></span>
     </div>
     <div class="kp-pane" id="labPane"><p class="muted">불러오는 중…</p></div>`;
@@ -25206,6 +25092,8 @@ function hideBlockingLoader(){ const o=$('#blockOv'); if(o) o.remove(); }
 /* ================== 주소 체계 ==================
    시스템 페이지는 전부 '//' 네임스페이스에 산다 → 새 문서를 아무 이름으로 만들어도 시스템을 가리지 않는다.
    반대로 문서 주소에는 '/'를 못 쓰게 막았다(create_document·주소 변경 양쪽에서 검사). */
+/* ★DS-8: '#//kypt/me'(내 기록) · '#//kypt/ai'(AI 사용 기록)은 kypt/ 접두사라 아래 목록에 따로 넣지 않는다.
+   새 화면을 더하면 tools/csp_crawl.js 의 ROUTES 에도 더하고 위반 0건을 확인한다(N5). */
 const SYS_PAGES = ['main','home','community','lab','questions','directory','inbox','docs',
                    'admin','health','system','system/limits','system/maint','system/storage','system/perms',
                    'system/landing','system/clubs','system/tracks','system/roster','system/season','system/site','system/nudges','system/signup','system/focus','system/features','fx','feedback','feedback/review','devlog',
@@ -25639,7 +25527,7 @@ function route(){
   const isRev = key.startsWith('rev/');
   const isHist = key.startsWith('hist/');
   const isEdit = key.startsWith('edit/');
-  setBotnavActive(key);
+  setBotnavActive(key);                         /* ★DS-9: 위 · 아래 메뉴의 '지금 여기'를 함께 칠한다 */
   shellSet(sys ? key : '');                       // ★DS-7: 설정 · 운영 · 물리실 목차 틀
   /* ★기능 스위치(82) — 꺼진 모듈은 직접 주소로도 못 들어간다 (owner는 점검을 위해 통과) */
   if(sys && !isOwner()){
@@ -25693,16 +25581,21 @@ function route(){
     openEditRoute(ek); return;
   }
   if(sys && key==='story'){ renderStoryPage(); return; }
-  if(sys && key==='kypt'){ renderKyptPage(); return; }                              // KYPT 목록(92)
+  if(sys && key==='kypt'){ renderKyptHome(); return; }                              // ★DS-9: KYPT 대문 하나로(예전 목록 화면 삭제)
+  if(sys && key==='kypt/me'){ renderKyptMine(); return; }                           // ★DS-8: 내 기록
+  if(sys && key==='kypt/ai'){ renderKyptAi(); return; }                             // ★DS-8: AI 사용 기록
   if(sys && key.startsWith('kypt/')){                                               // #//kypt/<연도>/<번호>[/e/<기록>]
     const kp=key.slice(5).split('/');
     if(kp.length>=4 && kp[2]==='e' && featOn('kypt_v2')){ renderKyptEntry(Number(kp[0]), Number(kp[1]), Number(kp[3])); return; }
+    if(kp.length>=4 && kp[2]==='t'){ _kv2TabWanted = String(kp[3]||''); }            // ★DS-9: 주소로 연 탭
+    else if(kp.length>=2) { _kv2TabWanted = null; }
     if(kp.length>=2){
       if(featOn('kypt_v2')) renderKyptProblemV2(Number(kp[0]), Number(kp[1]));
       else renderKyptProblem(Number(kp[0]), Number(kp[1]));
       return;
     }
-    renderKyptPage(); return;
+    if(kp.length===1 && /^\d{4}$/.test(kp[0])){ _kyptYear = Number(kp[0]); }       // ★DS-9: '#//kypt/2027' 은 그 해 대문
+    renderKyptHome(); return;
   }
   if(sys && key==='docs'){ renderDocsPage(); return; }
   if(sys && key==='doctree'){ renderDocTree(); return; }
@@ -25961,12 +25854,10 @@ const umTrig = $('#umTrigger');
 function closeUserMenu(){ umTrig.classList.remove('open'); umTrig.classList.add('closing'); }
 const umToggle=(e)=>{ e.stopPropagation(); umTrig.classList.remove('closing'); umTrig.classList.toggle('open'); };
 $('#usericon').onclick=umToggle;
-$('#userlabel').onclick=umToggle;         // 활동명·등급 텍스트도 트리거(호버는 .um-trigger CSS가 처리)
 umTrig.addEventListener('mouseleave', ()=> umTrig.classList.remove('closing'));
 document.addEventListener('click',(e)=>{ if(!$('#usermenu').contains(e.target)){ umTrig.classList.remove('open'); umTrig.classList.remove('closing'); } });
 $('#inboxBtn').onclick=()=>{ goHash('#//inbox'); };
 $('#userdrop').querySelectorAll('a[data-go]').forEach(a=>a.onclick=()=>{ location.hash='#//'+a.dataset.go; closeUserMenu(); });
-$('#dropFx').onclick=()=>{ location.hash='#//fx'; closeUserMenu(); };   // 화면 효과(세션 L)
 $('#dropLogout').onclick=async()=>{
   closeUserMenu(); stopHeartbeat(); stopPulse(); editLockRelease(false);
   try{ if(typeof ATW!=='undefined') Object.keys(ATW.wins).forEach(id=>ATW.close(id, true)); }catch(e){}   // ★CY: 떠 있는 도구 창은 저장하고 닫는다(다음 사람에게 안 보이게)
@@ -25975,12 +25866,9 @@ $('#dropLogout').onclick=async()=>{
   state.user=null; state.accountRole=null; state.role='viewer'; state.mfaLevel='aal1'; state.recovery=false; showLogin(); resetLoginCaptcha();
 };
 $('#homeLink').onclick=()=>{ goHash('#//main'); };
-$('#communityBtn').onclick=()=>{ goHash('#//community'); };
 $('#labBtn').onclick=()=>{ goHash(labHomeHash()); };
-$('#storyBtn').onclick=()=>{ goHash('#//story'); };
 $('#kyptBtn').onclick=()=>{ goHash('#//kypt'); };
   $('#docsBtn').onclick=()=>{ goHash('#//docs'); };
-  $('#qBtn').onclick=()=>{ goHash('#//questions'); };
 
 /* 모바일: 상단바 버튼은 아이콘만 남기고, 검색은 돋보기 버튼으로 펼친다 */
 const searchToggle=$('#searchToggle');
@@ -25988,18 +25876,8 @@ if(searchToggle) searchToggle.onclick=()=>{
   const on = document.body.classList.toggle('msearch');
   if(on){ const si=$('#search'); if(si) setTimeout(()=>si.focus(), 60); }
 };
-$('#directoryBtn').onclick=()=>{ goHash('#//directory'); };
-/* 테마(야간/주간): 저장값 적용 + 토글 시 저장 후 새로고침 */
+/* 테마(야간/주간): 저장값 적용. 고르개는 나 메뉴(#umTheme)와 설정 화면에 있다(★DS-9: 위 메뉴의 야간 단추 삭제) */
 try{ if(localStorage.getItem('anda_theme')==='dark') document.body.classList.add('dark'); }catch(e){}
-$('#modeBtn').innerHTML = document.body.classList.contains('dark')
-  ? ic2('sun','ic16')+'<span class="mode-t">주간</span>' : ic2('moon','ic16')+'<span class="mode-t">야간</span>';
-$('#modeBtn').onclick=()=>{
-  const goingDark = !document.body.classList.contains('dark');
-  document.body.classList.toggle('dark', goingDark);                 // 새로고침 없이 즉시 전환
-  try{ localStorage.setItem('anda_theme', goingDark?'dark':'light'); }catch(e){}
-  $('#modeBtn').innerHTML = goingDark ? ic2('sun','ic16')+'<span class="mode-t">주간</span>' : ic2('moon','ic16')+'<span class="mode-t">야간</span>';
-  route();                                                            // 현재 탭만 다시 그림(색상 반영)
-};
 /* 상단 검색: 한글 자모 분해 부분일치 + 호버 시 랜덤 추천 */
 const searchBox=$('#search');
 const _CHO=['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -26560,7 +26438,7 @@ async function renderSettings(){
   pushPrefCardBind();
   /* 화면 */
   $('#doc').querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
-    const want=b.dataset.theme==='dark'; if(want!==document.body.classList.contains('dark')) $('#modeBtn').click();
+    d9SetTheme(b.dataset.theme==='dark');                          /* ★DS-9 */
   });
   $('#doc').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{
     if(typeof setFx==='function') setFx(b.dataset.fx);
@@ -26695,7 +26573,13 @@ async function renderSeasonPage(){
 }
 
 /* ── 10. 가입 승인 대기 화면(로그인 직후) ── */
+async function d8Boot(){
+  await d8LoadSettings(true);
+  d8PencilInit();
+  d9PressInit();                                /* ★DS-9: 누름 · 초점 피드백 */
+}
 async function admissionCheck(){
+  d8Boot();                                   /* ★DS-8: 설정 · 연필 준비(실패해도 앱은 그대로) */
   try{
     const r=await sb.rpc('admission_me');
     if(r.error || !r.data || r.data==='approved') return true;
@@ -26932,7 +26816,8 @@ function kfPlanModal(p, reload, msUpsert){
 async function kv2RenderStatus(p, pane, canEd){
   if(!pane) return;
   const ws=_kv2[p.id];
-  await Promise.all([loadKyptMilestones(), loadKyptSeason(), kwLoad(p.id), kwFlowLoad(p.id)]);
+  await Promise.all([loadKyptMilestones(), loadKyptSeason(), kwLoad(p.id), kwFlowLoad(p.id),
+                     d8LoadSettings(), d8GateLoad(p.id), d8MemoLoad(p.id)]);        /* ★DS-8 */
   const feed = await loadKyptFeed(p.year);
   if(!pane.isConnected) return;
   const me=(state.user&&state.user.id)||'';
@@ -27017,7 +26902,7 @@ async function kv2RenderStatus(p, pane, canEd){
       <details class="kw-act"><summary>최근 활동</summary>
         ${recentAct.length?recentAct.map(it=>kv2FeedRowHtml(it, false)).join(''):'<p class="muted">아직 없어요.</p>'}</details>
     </section>`;
-  pane.innerHTML = `${fbHtml}${weekHtml}${kfHtml(p, canEd)}<div class="kw-cols kw-cols3">${todoHtml}${logsHtml}</div>`;
+  pane.innerHTML = `${d8StatusTopHtml(p, canEd)}${fbHtml}${weekHtml}${kfHtml(p, canEd)}<div class="kw-cols kw-cols3">${todoHtml}${logsHtml}</div>`;
   ensureCovers(mem.map(m=>m.uid).concat(logs.map(e=>e.created_by))).then(()=>applyCovers(pane));
   const rerender=()=>kv2RenderStatus(p, pane, canEd);
   pane.querySelectorAll('[data-gotab]').forEach(a=>{ a.onclick=(ev)=>{ ev.preventDefault(); const b=document.querySelector(`#kv2Tabs .kp-tab[data-kt="${a.dataset.gotab}"]`); if(b) b.click(); }; });
@@ -27043,6 +26928,9 @@ async function kv2RenderStatus(p, pane, canEd){
     });
   };
   kfBind(p, pane, canEd, rerender);
+  d8GateBind(p, pane, canEd, rerender);                                  /* ★DS-8 */
+  d8MemoBind(p, pane, canEd, rerender);
+  d8PencilInit();
   const st=pane.querySelector('#kwSuggTake');
   if(st) st.onclick=async()=>{
     st.disabled=true;
@@ -27072,10 +26960,1283 @@ async function kv2RenderStatus(p, pane, canEd){
   const um=document.getElementById('usermenu'); if(um){ um.addEventListener('mouseenter', fill); um.addEventListener('click', fill, true); }
   document.querySelectorAll('#umTheme [data-theme]').forEach(b=>b.onclick=(e)=>{
     e.preventDefault(); e.stopPropagation();
-    const want=b.dataset.theme==='dark'; if(want!==document.body.classList.contains('dark')) $('#modeBtn').click();
+    d9SetTheme(b.dataset.theme==='dark');                          /* ★DS-9 */
     fill();
   });
 })();
+
+/* ===================== 세션 DS-8 (2026-11-28 KST) =====================
+   매일 들어와 기록을 쌓고 영감을 얻게 하는 장치 + 남은 개편(설정 연필 · 관문 · 공개 범위 · 보드 · AI).
+
+   설계 한 줄: **견주지 않고, 돌아오게 한다.**
+   · 작업지침 §3-1이 못 박은 대로 순위 · 막대 · 연속 기록(스트릭) · 잔디 · 활동량 색 농도는 만들지 않는다.
+     꾸며낸 기록을 부추기기 때문이다. 대신 네 가지로 매일의 이유를 만든다.
+       ① 오늘의 한 조각 — 날마다 바뀌는 입구 하나(씨앗 질문 · 되새김 · 안 읽은 키트 · 다른 팀의 공개 기록)
+       ② 한 줄 기록     — 어디서든 한 줄이면 오늘 일지에 쌓인다(문턱을 없앤다)
+       ③ 내 기록        — 내가 쌓은 것만 돌아본다. 남과 견주는 화면은 없다
+       ④ 사람의 반응    — 응원 · 팀 소식(이미 있는 것)에 '이어 쓰기'를 더한다
+   · 서버(143~147)가 없으면 그 칸만 조용히 숨고 나머지는 예전처럼 돈다(규칙 13 · G8).
+   ===================================================================== */
+
+/* ── 1. 설정(site_settings) · owner 연필 ───────────────────────────── */
+let _d8Set = null;          // key → { value, version } · null이면 아직 안 읽음
+let _d8NoSet = false;       // 143 미적용
+const D8_FALLBACK = {       // 표가 없어도 앱이 똑같이 돌게 하는 기본값
+  'kypt.gate_on': false,
+  'kypt.team_space_on': false,
+  'kypt.archive_tabs_on': false,
+  'kypt.final_date': '',
+  'kypt.home_notice': '',
+  'daily.enabled': true,
+  'ai.enabled': false,
+  'ai.features': { paper:true, digest:true, direction:true, find:true, present:true },
+  'label.kit': 'KIT',
+  'label.new': '새',
+  'kypt.pledge': { version_required:1, lines:[
+    '측정한 값은 측정한 그대로 적어요. 맞지 않는 값도 지우지 않고 이유를 남겨요.',
+    '남의 글 · 그림 · 데이터 · 아이디어를 쓰면 출처를 붙여요.',
+    'AI가 만든 문장 · 식 · 그림을 내가 한 것처럼 쓰지 않고, 도움받은 곳을 밝혀요.',
+    '다른 팀 · 선배의 자료는 허락받고 쓰고, 대회 규정을 지켜요.',
+    '실험은 안전 수칙을 지키고, 위험한 실험은 혼자 하지 않아요.'] },
+  'kypt.sparks': null       // 없으면 아래 D8_SPARKS
+};
+const D8_SPARKS = {         // 143이 없을 때 쓰는 씨앗 질문(표가 있으면 표가 이긴다)
+  general: [
+    '오늘 알게 된 것 한 줄, 아직 모르는 것 한 줄.',
+    '실패한 시도를 적어 두세요. 다음 사람이 같은 데서 멈추지 않아요.',
+    '지금 가장 막히는 곳을 한 문장으로 적어 보세요. 적는 순간 반쯤 풀려요.',
+    '오늘 쓴 장비 · 재료를 적어 두세요. 다음에 다시 찾지 않게.',
+    '팀원에게 물어볼 것 하나를 적어 보세요.']
+};
+async function d8LoadSettings(force){
+  if(_d8Set && !force) return _d8Set;
+  try{
+    const { data, error } = await sb.from('site_settings').select('key,value,version');
+    if(error) throw error;
+    const m = {};
+    (data||[]).forEach(r=>{ m[r.key] = { value:r.value, version:Number(r.version)||1 }; });
+    _d8Set = m; _d8NoSet = false;
+  }catch(e){ _d8Set = {}; _d8NoSet = true; }   // 143 미적용 — 기본값으로 돈다
+  return _d8Set;
+}
+function setting(key, fallback){
+  const row = _d8Set && _d8Set[key];
+  if(row && row.value !== null && row.value !== undefined) return row.value;
+  if(fallback !== undefined) return fallback;
+  return Object.prototype.hasOwnProperty.call(D8_FALLBACK, key) ? D8_FALLBACK[key] : null;
+}
+function settingVersion(key){ const row=_d8Set && _d8Set[key]; return row ? row.version : 0; }
+function d8On(key){ return setting(key) === true; }
+/* 고칠 수 있는 문구를 그릴 때 — owner에게만 연필이 붙는다(부원 화면엔 DOM 자체가 없다) */
+function settingAttr(key){ return _d8NoSet ? '' : ' data-setting="'+escapeAttr(key)+'"'; }
+const D8_SET_LABEL = {
+  'kypt.home_notice': '대문 알림 한 줄',
+  'public.landing_tagline': '로그인 전 대문 소개',
+  'kypt.final_date': '본선 날짜',
+  'label.kit': '키트 라벨',
+  'label.new': '새 글 라벨'
+};
+/* owner 연필 — 문서에 한 번만 건다. 마우스를 올리면 오른쪽 위에 작은 단추. */
+let _d8PencilOn = false;
+function d8PencilInit(){
+  if(_d8PencilOn || _d8NoSet) return;
+  if(!isOwner()) return;
+  _d8PencilOn = true;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'd8-pencil'; btn.setAttribute('aria-label', '이 문구 고치기');
+  btn.innerHTML = ic('edit') || '고치기';
+  btn.hidden = true;
+  document.body.appendChild(btn);
+  let host = null;
+  const place = (el)=>{
+    host = el;
+    const r = el.getBoundingClientRect();
+    btn.style.left = Math.round(r.right - 10 + window.scrollX) + 'px';
+    btn.style.top  = Math.round(r.top - 10 + window.scrollY) + 'px';
+    btn.hidden = false;
+  };
+  document.addEventListener('mouseover', (ev)=>{
+    const el = ev.target && ev.target.closest && ev.target.closest('[data-setting]');
+    if(el) place(el);
+    else if(host && !(ev.target.closest && ev.target.closest('.d8-pencil'))) { btn.hidden = true; host = null; }
+  });
+  document.addEventListener('focusin', (ev)=>{
+    const el = ev.target && ev.target.closest && ev.target.closest('[data-setting]');
+    if(el) place(el);
+  });
+  btn.onclick = ()=>{ if(host) d8EditSetting(host); btn.hidden = true; };
+}
+function d8EditSetting(el){
+  const key = el.dataset.setting;
+  if(!key || el.querySelector('.d8-setin')) return;
+  const cur = setting(key, '');
+  const isText = (typeof cur === 'string' || typeof cur === 'number');
+  const keep = el.innerHTML;
+  const long = isText && String(cur).length > 60;
+  el.innerHTML = long
+    ? '<textarea class="d8-setin" rows="3" aria-label="'+escapeAttr((D8_SET_LABEL[key]||key)+' 고치기')+'"></textarea>'
+      + '<span class="d8-sethint">Ctrl+Enter 저장 · Esc 취소</span>'
+    : '<input class="d8-setin" maxlength="300" aria-label="'+escapeAttr((D8_SET_LABEL[key]||key)+' 고치기')+'">'
+      + '<span class="d8-sethint">Enter 저장 · Esc 취소</span>';
+  const inp = el.querySelector('.d8-setin');
+  if(!isText){ el.innerHTML = keep; toast('이 설정은 운영 화면에서 고쳐요.'); return; }
+  inp.value = String(cur);
+  inp.focus();
+  try{ inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){ /* 일부 입력칸은 지원 안 함 */ }
+  let busy = false;
+  const cancel = ()=>{ el.innerHTML = keep; };
+  const save = async()=>{
+    if(busy) return; busy = true;
+    const v = inp.value;
+    const r = await d8SetSetting(key, v, settingVersion(key));
+    busy = false;
+    if(r.ok){ el.innerHTML = escapeHtml(v); toast('고쳤어요 · 판 ' + r.version); }
+    else if(r.stale){ cancel(); toast('다른 기기에서 방금 고쳤어요. 새로 불러올게요.'); d8LoadSettings(true); }
+    else { cancel(); toast('고치지 못했어요 — ' + r.msg); }
+  };
+  inp.addEventListener('keydown', (ev)=>{
+    if(ev.key === 'Escape'){ ev.preventDefault(); cancel(); return; }
+    if(ev.key !== 'Enter' || ev.isComposing) return;
+    if(long && !(ev.ctrlKey || ev.metaKey)) return;
+    ev.preventDefault(); save();
+  });
+  inp.addEventListener('blur', ()=>{ setTimeout(()=>{ if(el.contains(inp)) cancel(); }, 120); });
+}
+async function d8SetSetting(key, value, expected){
+  try{
+    const { data, error } = await sb.rpc('set_setting', { p_key:key, p_value:value, p_expected_version:expected||null });
+    if(error) throw error;
+    await d8LoadSettings(true);
+    return { ok:true, version:Number(data)||0 };
+  }catch(e){
+    const m = String((e && e.message) || e);
+    if(/STALE/.test(m)) return { ok:false, stale:true };
+    if(/FORBIDDEN/.test(m)) return { ok:false, msg:'운영자만 고칠 수 있어요.' };
+    return { ok:false, msg:'잠시 뒤 다시 해 주세요.' };
+  }
+}
+
+/* 떠 있는 창 공통 배선 — Esc로 닫기(초점이 어디 있든) · 첫 칸에 초점 · 뒤 누르면 닫기.
+   ★기존 모달들은 ov에만 keydown을 걸어 두어, 안에 초점이 없으면 Esc가 먹지 않았다(DS-8에서 발견). */
+function d8ModalWire(ov, close){
+  const onKey = (ev)=>{ if(ev.key === 'Escape'){ ev.preventDefault(); done(); } };
+  const done = ()=>{ document.removeEventListener('keydown', onKey, true); close(); };
+  document.addEventListener('keydown', onKey, true);
+  ov.addEventListener('click', (ev)=>{ if(ev.target === ov) done(); });
+  const box = ov.querySelector('.modal-box');
+  if(box && !box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+  const first = ov.querySelector('input:not([type=hidden]), textarea, select, button');
+  (first || box).focus();
+  return done;
+}
+
+/* ── 2. 오늘의 한 조각 ──────────────────────────────────────────────
+   날마다 하나. 같은 날에는 같은 것이 보이고, 자정(한국 시각)에 바뀐다.
+   네 종류를 돌아가며 고르되, 재료가 없으면 다음 종류로 넘어간다. */
+function d8Hash(s){
+  let h = 2166136261;
+  for(let i=0;i<String(s).length;i++){ h ^= String(s).charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function d8Pick(list, seed){ return (list && list.length) ? list[d8Hash(seed) % list.length] : null; }
+function d8SparkList(stage){
+  const all = setting('kypt.sparks') || D8_SPARKS;
+  const a = (all && all[stage]) || null;
+  if(Array.isArray(a) && a.length) return a;
+  const g = (all && all.general) || D8_SPARKS.general;
+  return Array.isArray(g) && g.length ? g : D8_SPARKS.general;
+}
+/* 그 단계 전용 질문이 실제로 있는지 — 없으면 '단계에 맞춘 질문' 안내를 붙이지 않는다 */
+function d8SparkHasStage(stage){
+  const all = setting('kypt.sparks') || D8_SPARKS;
+  const a = all && all[stage];
+  return Array.isArray(a) && a.length > 0;
+}
+function d8SparkOfDay(stage){
+  const today = kwTodayKST();
+  return d8Pick(d8SparkList(stage || 'general'), today + '|' + (stage || 'general'));
+}
+function d8DayLabel(){
+  const t = kwTodayKST();
+  const w = ['일','월','화','수','목','금','토'][new Date(t + 'T00:00:00Z').getUTCDay()];
+  return Number(t.slice(5,7)) + '월 ' + Number(t.slice(8,10)) + '일 · ' + w;
+}
+function d8DaysAgo(ymd){ return Math.round(kwDayNum(kwTodayKST()) - kwDayNum(ymd)); }
+function d8AgoWord(ymd){
+  const n = (typeof ymd === 'number') ? ymd : d8DaysAgo(ymd);
+  const sameMD = (typeof ymd === 'string') && String(ymd).slice(5) === kwTodayKST().slice(5);
+  if(n >= 300 && sameMD) return '작년 오늘';
+  if(n >= 330) return Math.max(1, Math.round(n/365)) + '년 전';
+  if(n >= 28) return Math.round(n/30) + '달 전';
+  if(n >= 7) return Math.round(n/7) + '주 전';
+  if(n <= 0) return '오늘';
+  return n + '일 전';
+}
+/* 되새김 — 내가 쓴 글 중 오래된 것 하나. 30 · 100 · 365일에 가까운 것을 먼저 고른다. */
+function d8EchoPick(entries, seed){
+  const me = (state.user && state.user.id) || '';
+  const mine = (entries||[]).filter(e=>e.created_by === me && (e.title || '').trim());
+  if(!mine.length) return null;
+  const want = [365, 100, 30, 14];
+  const scored = mine.map(e=>{
+    const d = d8DaysAgo(kwEntryDay(e));
+    const near = Math.min.apply(null, want.map(w=>Math.abs(d - w)));
+    return { e, d, near };
+  }).filter(x=>x.d >= 7);
+  if(!scored.length) return null;
+  scored.sort((a,b)=>a.near - b.near || b.d - a.d);
+  const top = scored.slice(0, 5);
+  return top[d8Hash(seed) % top.length];
+}
+let _d8Daily = null;         // { kind, html, problem } — 한 번 고르면 그 화면 동안 유지
+let _d8DailyDay = '';
+/* 재료를 모은다. 못 읽는 것은 조용히 건너뛴다. */
+async function d8DailyBuild(list, mine){
+  const today = kwTodayKST();
+  const me = (state.user && state.user.id) || '';
+  const seed = today + '|' + me;
+  const target = mine && mine.length ? mine[d8Hash(seed) % mine.length] : null;
+  const stage = target ? ((kwCurStage(target.id) || {}).kind || 'general') : 'general';
+  const cands = [];
+
+  /* ① 씨앗 질문 — 늘 있다. 연구주제가 있으면 그 단계에 맞춰서. */
+  const spark = d8SparkOfDay(target ? stage : 'general');
+  if(spark) cands.push({ kind:'spark', title:'오늘의 질문', body:spark, problem:target,
+    note: (target && KYPT_MS_LABEL[stage] && d8SparkHasStage(stage))
+      ? (KYPT_MS_LABEL[stage] + ' 단계에 맞춘 질문이에요') : '' });
+
+  /* ② 되새김 — 내가 예전에 쓴 글 */
+  if(target){
+    const ws = _kv2[target.id];
+    const echo = ws ? d8EchoPick(ws.entries, seed) : null;
+    if(echo) cands.push({ kind:'echo', title:d8AgoWord(kwEntryDay(echo.e)) + '에 쓴 내 기록', body:echo.e.title,
+      problem:target, href: kv2ProblemHash(target) + '/e/' + echo.e.id, cta:'그때 기록 열기',
+      note:'그때 쓴 것을 지금 보면 다르게 보여요' });
+  }
+
+  /* ③ 아직 안 읽은 키트 문헌 */
+  if(target && _kr[target.id] && !_kr[target.id].err){
+    const refs = _kr[target.id].refs || [];
+    const reads = _kr[target.id].reads || [];
+    const readIds = new Set(reads.filter(r=>r.uid === me).map(r=>Number(r.ref_id)));
+    const un = refs.filter(r=>!readIds.has(Number(r.id)));
+    const one = d8Pick(un, seed + '|kit');
+    if(one) cands.push({ kind:'kit', title:'아직 안 읽은 문헌 하나', body:one.title,
+      problem:target, href: kv2TabHash(target, 'refkit'), cta:'레퍼런스 키트에서 보기',
+      note:'한 편만 읽어도 오늘이 남아요' });
+  }
+
+  /* ④ 다른 팀이 동아리에 공개한 기록 */
+  try{
+    const r = await sb.from('kypt_entries')
+      .select('id,problem_id,title,created_by,created_at,visibility')
+      .eq('visibility','club').order('created_at', { ascending:false }).limit(20);
+    if(!r.error){
+      const mineIds = new Set((mine||[]).map(p=>String(p.id)));
+      const rows = (r.data||[]).filter(e=>!mineIds.has(String(e.problem_id)) && (e.title||'').trim());
+      const one = d8Pick(rows, seed + '|others');
+      if(one){
+        const p2 = (list||[]).find(x=>Number(x.id) === Number(one.problem_id));
+        if(p2) cands.push({ kind:'others', title:'다른 팀이 공개한 기록', body:one.title,
+          problem:target, href: kv2ProblemHash(p2) + '/e/' + one.id, cta:p2.no + '번 연구에서 보기',
+          note:'옆 팀의 방법이 우리 문제를 푸는 일이 많아요' });
+      }
+    }
+  }catch(e){ /* 145 미적용 · 못 읽음 — 이 종류만 건너뛴다 */ }
+
+  if(!cands.length) return null;
+  /* 날마다 종류를 돌린다 — 오늘 차례인 종류부터 찾아 첫 번째로 있는 것을 쓴다 */
+  const order = ['spark','echo','kit','others'];
+  const start = kwDayNum(today) % order.length;
+  for(let i=0;i<order.length;i++){
+    const k = order[(start + i) % order.length];
+    const hit = cands.find(c=>c.kind === k);
+    if(hit) return hit;
+  }
+  return cands[0];
+}
+function d8DailyHtml(d, targets){
+  if(!d) return '';
+  const canJot = targets && targets.length;
+  return '<section class="kh-card d8-daily" aria-labelledby="d8DailyH">'
+    + '<div class="d8-dtop"><span class="d8-dkind">오늘의 한 조각</span>'
+    + '<span class="d8-ddate num">' + escapeHtml(d8DayLabel()) + '</span></div>'
+    + '<div class="d8-dmain">'
+    +   '<span class="d8-dlabel">' + escapeHtml(d.title) + '</span>'
+    +   '<p class="d8-dbody">' + escapeHtml(d.body) + '</p>'
+    +   (d.note ? '<p class="d8-dnote">' + escapeHtml(d.note) + '</p>' : '')
+    + '</div>'
+    + (d.href ? '<a class="d8-dcta" href="' + escapeAttr(d.href) + '">'
+        + escapeHtml(d.cta || '열기') + ' →</a>' : '')
+    + (canJot ? '<div class="d8-jot">'
+        + '<input class="d8-jotin" id="d8Jot" maxlength="400" placeholder="오늘 한 줄 — Enter 하면 오늘 일지에 쌓여요" aria-label="오늘 한 줄 기록">'
+        + '<select class="kp-stsel" id="d8JotTo" aria-label="어느 연구에 쌓을지">'
+        + targets.map(p=>'<option value="' + p.id + '">' + escapeHtml(p.no + '. ' + (p.title_ko || p.title)) + '</option>').join('')
+        + '</select></div>'
+        + '<p class="d8-jhint">한 줄이면 충분해요. 모이면 그게 연구 일지예요.</p>' : '')
+    + '</section>';
+}
+/* 한 줄 기록 — 오늘 날짜의 내 일지를 찾아 '얻은 아이디어' 칸에 한 줄 붙인다. 없으면 만든다. */
+async function d8Jot(pid, text){
+  const me = (state.user && state.user.id) || null;
+  const today = kToday();
+  await loadKyptV2(pid, true);
+  const ws = _kv2[pid];
+  const todays = (ws && ws.entries || []).filter(e=>e.created_by === me && kwEntryDay(e) === kwTodayKST());
+  const line = String(text).trim().slice(0, 400);
+  if(todays.length){
+    const e = todays[0];
+    const f = Object.assign({}, e.fields || {});
+    f.idea = (String(f.idea || '').trim() ? String(f.idea).trim() + '\n' : '') + line;
+    const { error } = await sb.from('kypt_entries').update({ fields:f, updated_by:me }).eq('id', e.id);
+    if(error) return { ok:false, error };
+    return { ok:true, id:e.id, appended:true };
+  }
+  const prev = (ws && ws.entries && ws.entries[0]) ? ws.entries[0].id : null;
+  const stage = (ws && ws.entries && ws.entries[0]) ? ws.entries[0].stage : 'qual';
+  const { data, error } = await sb.from('kypt_entries')
+    .insert({ problem_id:pid, title:'오늘 한 줄', stage, fields:{ idea:line }, on_date:today,
+              prev_entry_id:prev, created_by:me, updated_by:me })
+    .select('id').single();
+  if(error || !data) return { ok:false, error };
+  return { ok:true, id:data.id, appended:false };
+}
+function d8BindJot(root, after){
+  const inp = root.querySelector('#d8Jot');
+  if(!inp) return;
+  inp.addEventListener('keydown', async(ev)=>{
+    if(ev.key !== 'Enter' || ev.isComposing) return;
+    ev.preventDefault();
+    const text = inp.value.trim();
+    if(!text) return;
+    const sel = root.querySelector('#d8JotTo');
+    const pid = sel ? Number(sel.value) : null;
+    if(!pid) return;
+    inp.disabled = true;
+    const r = await d8Jot(pid, text);
+    inp.disabled = false;
+    if(!r.ok){
+      const m = String((r.error && r.error.message) || '');
+      toast(/policy|denied|권한/i.test(m)
+        ? '아직 쓰기가 열리지 않았어요 — 연구 화면에서 스케줄과 다짐을 끝내 주세요.'
+        : '적지 못했어요. 잠시 뒤 다시 해 주세요.');
+      return;
+    }
+    inp.value = '';
+    toast(r.appended ? '오늘 일지에 한 줄 더했어요.' : '오늘 일지를 만들고 한 줄 적었어요.');
+    if(typeof after === 'function') after(r);
+  });
+}
+/* 대문에 끼워 넣는다 — renderKyptHome 이 한 번 부른다 */
+let _d8HomeDaily = null;
+async function d8HomePrepare(list, mine){
+  if(setting('daily.enabled') === false){ _d8HomeDaily = null; return ''; }
+  const day = kwTodayKST();
+  if(_d8Daily && _d8DailyDay === day){ _d8HomeDaily = _d8Daily; return ''; }
+  /* 되새김 · 키트는 내 연구의 자료가 있어야 고를 수 있다 — 하나만 미리 읽는다(대문이 느려지지 않게) */
+  const me = (state.user && state.user.id) || '';
+  const target = (mine && mine.length) ? mine[d8Hash(kwTodayKST() + '|' + me) % mine.length] : null;
+  if(target){
+    await Promise.all([
+      loadKyptV2(target.id).catch(()=>null),
+      kv2LoadRefkit(target.id).catch(()=>null)
+    ]);
+  }
+  try{ _d8Daily = await d8DailyBuild(list, mine); }catch(e){ _d8Daily = null; }
+  _d8DailyDay = day;
+  _d8HomeDaily = _d8Daily;
+  return '';
+}
+function d8HomeDailyHtml(mine){
+  if(!_d8HomeDaily) return '';
+  return d8DailyHtml(_d8HomeDaily, (mine||[]).slice(0, 8));
+}
+function d8HomeBind(root){
+  if(!root) return;
+  d8PencilInit();
+  d8BindJot(root, ()=>{ renderKyptHome(); });
+}
+
+/* ── 3. 내 기록 (#//kypt/me) ─────────────────────────────────────────
+   남과 견주지 않는다. 내가 쌓은 것만, 시간 순으로. */
+async function renderKyptMine(){
+  const _nav = _navSeq;
+  const me = (state.user && state.user.id) || '';
+  if(!me){ location.hash = '#//kypt'; return; }
+  $('#doc').innerHTML = '<div class="kh d8-mine"><div class="d8-skel"></div><div class="d8-skel"></div></div>';
+  await Promise.all([loadKypt().catch(()=>null), kyptLoadPeople().catch(()=>null), loadKyptSeason().catch(()=>null), d8LoadSettings()]);
+  if(_nav !== _navSeq) return;
+  const c = _kyptCache;
+  const year = (_kyptYear != null) ? Number(_kyptYear) : Number(c.years[0].year);
+  const list = kyptProblemsOf(year);
+  const mine = list.filter(p=>kyptIsMine(p.id));
+  await Promise.all(mine.map(p=>loadKyptV2(p.id).catch(()=>null)));
+  if(_nav !== _navSeq) return;
+
+  const items = [];
+  mine.forEach(p=>{
+    const ws = _kv2[p.id];
+    if(!ws) return;
+    (ws.entries||[]).filter(e=>e.created_by === me).forEach(e=>items.push({
+      day:kwEntryDay(e), kind:'일지', title:e.title || '(제목 없음)', p,
+      href:kv2ProblemHash(p) + '/e/' + e.id, sub:kwEntryLine(e) || '' }));
+    (ws.todos||[]).filter(t=>t.done_at && (t.assignee === me || t.created_by === me)).forEach(t=>items.push({
+      day:kwYmdKST(t.done_at), kind:'끝낸 일', title:t.text, p, href:kv2ProblemHash(p), sub:'' }));
+  });
+  items.sort((a,b)=>String(b.day).localeCompare(String(a.day)));
+  const byDay = [];
+  items.forEach(it=>{
+    const last = byDay[byDay.length - 1];
+    if(last && last.day === it.day) last.rows.push(it);
+    else byDay.push({ day:it.day, rows:[it] });
+  });
+  /* 'N일 전 오늘' — 오늘과 같은 월 · 일 */
+  const md = kwTodayKST().slice(5);
+  const onThisDay = items.filter(it=>String(it.day).slice(5) === md && d8DaysAgo(it.day) >= 300);
+
+  const total = items.length;
+  const first = items.length ? items[items.length - 1].day : null;
+  const head = '<section class="kh-card d8-mhead">'
+    + '<div class="d8-mtitle"><h1>내 기록</h1>'
+    + '<p class="kh-dim">' + (total
+        ? '지금까지 ' + total + '개를 남겼어요' + (first ? ' · 처음 적은 날 ' + escapeHtml(String(first).replace(/-/g, '. ')) : '')
+        : '아직 남긴 것이 없어요. 오늘 한 줄부터 시작해 보세요.') + '</p></div>'
+    + (mine.length ? '<div class="d8-jot">'
+        + '<input class="d8-jotin" id="d8Jot" maxlength="400" placeholder="오늘 한 줄 — Enter 하면 오늘 일지에 쌓여요" aria-label="오늘 한 줄 기록">'
+        + '<select class="kp-stsel" id="d8JotTo" aria-label="어느 연구에 쌓을지">'
+        + mine.map(p=>'<option value="' + p.id + '">' + escapeHtml(p.no + '. ' + (p.title_ko || p.title)) + '</option>').join('')
+        + '</select></div>' : '')
+    + '</section>';
+  const echoHtml = onThisDay.length ? '<section class="kh-card kh-pad d8-echo">'
+    + '<div class="kh-sh"><h2 class="kh-h">지난해 오늘</h2></div>'
+    + onThisDay.slice(0, 3).map(it=>'<a class="d8-mrow" href="' + escapeAttr(it.href) + '">'
+        + '<span class="d8-mday num">' + escapeHtml(kwMd(it.day)) + '</span>'
+        + '<span class="d8-mtit">' + escapeHtml(it.title) + '</span>'
+        + '<span class="kh-dim d8-mwhich">' + escapeHtml(it.p.no + '. ' + String(it.p.title_ko || it.p.title).slice(0, 12)) + '</span></a>').join('')
+    + '</section>' : '';
+  const listHtml = byDay.length ? byDay.slice(0, 120).map(g=>'<div class="d8-mgroup">'
+      + '<div class="d8-mdayhead num">' + escapeHtml(kwMd(g.day)) + '<span class="kh-dim"> · ' + escapeHtml(d8AgoWord(g.day)) + '</span></div>'
+      + g.rows.map(it=>'<a class="d8-mrow" href="' + escapeAttr(it.href) + '">'
+          + '<span class="d8-mkind">' + escapeHtml(it.kind) + '</span>'
+          + '<span class="d8-mtit">' + escapeHtml(it.title) + (it.sub ? '<small>' + escapeHtml(it.sub) + '</small>' : '') + '</span>'
+          + '<span class="kh-dim d8-mwhich">' + escapeHtml(it.p.no + '. ' + String(it.p.title_ko || it.p.title).slice(0, 12)) + '</span></a>').join('')
+      + '</div>').join('')
+    : '<p class="kh-dim kh-none">연구 일지를 쓰면 여기에 차곡차곡 쌓여요.</p>';
+
+  $('#doc').innerHTML = '<div class="kh d8-mine">'
+    + '<a class="kp-back" href="#//kypt">← KYPT</a>'
+    + head + echoHtml
+    + '<section class="kh-card kh-pad"><div class="kh-sh"><h2 class="kh-h">쌓은 것</h2></div>'
+    + listHtml + '</section></div>';
+  const root = $('#doc');
+  d8BindJot(root, ()=>{ renderKyptMine(); });
+  d8PencilInit();
+  buildNav('main');
+  window.scrollTo(0, 0);
+}
+
+/* ── 4. 관문 — 연구 스케줄 제출 · 윤리 다짐 ────────────────────────── */
+let _d8Gate = {};            // problem_id → { schedule, pledged, need, on, no144 }
+async function d8GateLoad(pid, force){
+  if(_d8Gate[pid] && !force) return _d8Gate[pid];
+  await d8LoadSettings();
+  const me = (state.user && state.user.id) || '';
+  const out = { schedule:null, pledged:false, need:1, on:d8On('kypt.gate_on'), no144:false };
+  out.need = Number((setting('kypt.pledge') || {}).version_required || 1);
+  try{
+    const s = await sb.from('kypt_schedule').select('problem_id,version,stages,submitted_by,submitted_at,reason').eq('problem_id', pid).maybeSingle();
+    if(s.error) throw s.error;
+    out.schedule = s.data || null;
+  }catch(e){ out.no144 = true; }
+  if(!out.no144){
+    try{
+      const g = await sb.from('kypt_pledges').select('user_id,pledge_version').eq('problem_id', pid).eq('user_id', me).eq('pledge_version', out.need);
+      if(!g.error) out.pledged = (g.data || []).length > 0;
+    }catch(e){ /* 못 읽으면 안 한 것으로 본다 */ }
+  }
+  _d8Gate[pid] = out;
+  return out;
+}
+function d8GateOpen(pid){
+  const g = _d8Gate[pid];
+  if(!g || g.no144) return true;
+  if(!g.on) return true;
+  if(kyptAdminish()) return true;
+  return !!(g.schedule && g.pledged);
+}
+const D8_STAGE_KEYS = ['understand','qual','quant','ppt','rehearsal'];
+function d8GateHtml(p, canEd){
+  const g = _d8Gate[p.id];
+  if(!g || g.no144) return '';
+  const done = !!g.schedule;
+  const open = d8GateOpen(p.id);
+  if(!g.on && done && g.pledged) return '';            // 관문이 꺼져 있고 둘 다 끝났으면 자리를 차지하지 않는다
+  const sched = done
+    ? '<div class="d8-gline done"><b>연구 스케줄</b><span>' + escapeHtml(kwMd(String(g.schedule.submitted_at).slice(0,10)))
+      + ' 제출 · 판 ' + Number(g.schedule.version) + '</span>'
+      + (canEd ? '<button type="button" class="kw-mini" data-d8="sched">고쳐서 다시 제출</button>' : '') + '</div>'
+    : '<div class="d8-gline"><b>연구 스케줄</b><span>다섯 단계의 시작 · 마감 · 담당을 한 번 정해 두면 돼요.</span>'
+      + (canEd ? '<button type="button" class="kw-mini primary" data-d8="sched">스케줄 정하기</button>' : '') + '</div>';
+  const pledge = g.pledged
+    ? '<div class="d8-gline done"><b>연구 윤리 다짐</b><span>했어요</span>'
+      + '<button type="button" class="kw-mini" data-d8="pledgeview">다시 보기</button></div>'
+    : '<div class="d8-gline"><b>연구 윤리 다짐</b><span>다섯 줄을 읽고 이름을 적으면 끝나요.</span>'
+      + (canEd ? '<button type="button" class="kw-mini primary" data-d8="pledge">다짐하기</button>' : '') + '</div>';
+  return '<section class="d8-gate' + (open ? ' ok' : ' shut') + '" aria-label="연구 준비">'
+    + '<div class="d8-ghead">' + (open
+        ? '<span class="d8-gok">쓰기가 열려 있어요</span>'
+        : '<span class="d8-gshut">스케줄을 제출하고 다짐하면 쓰기가 열려요</span>')
+      + '<span class="kh-dim">읽기는 늘 열려 있어요</span></div>'
+    + sched + pledge + '</section>';
+}
+function d8StagesFrom(g, p){
+  const labels = Object.fromEntries(KYPT_MS);
+  const cur = (g && g.schedule && Array.isArray(g.schedule.stages)) ? g.schedule.stages : [];
+  const ms = kv2MsOf(p.id);
+  return D8_STAGE_KEYS.map((k, i)=>{
+    const old = cur.find(x=>x && x.key === k) || {};
+    const msRow = ms.find(x=>x.kind === k);
+    return { key:k, label:labels[k] || (KYPT_MS[i] && KYPT_MS[i][1]) || k,
+             start:old.start || '', end:old.end || (msRow && msRow.due) || '',
+             owner_uid:old.owner_uid || '', goal:old.goal || '' };
+  });
+}
+function d8ScheduleModal(p, reload){
+  const g = _d8Gate[p.id] || {};
+  const rows = d8StagesFrom(g, p);
+  const mem = kyptMembersOf(p.id);
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.innerHTML = '<div class="modal-box d8-schedbox" style="max-width:720px" role="dialog" aria-modal="true" aria-labelledby="d8SchedH">'
+    + '<div class="modal-msg" id="d8SchedH">연구 스케줄</div>'
+    + '<div class="modal-sub">다섯 단계의 시작 · 마감을 정해 주세요. 단계가 겹쳐도 되고, 나중에 고쳐 다시 낼 수 있어요.</div>'
+    + '<div class="d8-schedrows">' + rows.map((r, i)=>'<div class="d8-schedrow" data-k="' + escapeAttr(r.key) + '">'
+        + '<span class="d8-sname">' + (i + 1) + '. ' + escapeHtml(r.label) + '</span>'
+        + kDateField('d8S' + r.key, r.start, { label:r.label + ' 시작', small:true })
+        + '<span class="d8-sdash">—</span>'
+        + kDateField('d8E' + r.key, r.end, { label:r.label + ' 마감', small:true })
+        + '<select class="kp-stsel d8-sown" aria-label="' + escapeAttr(r.label + ' 담당') + '">'
+        +   '<option value="">담당 없음</option>'
+        +   mem.map(m=>'<option value="' + escapeAttr(m.uid) + '"' + (m.uid === r.owner_uid ? ' selected' : '') + '>'
+              + escapeHtml(kyptName(m.uid)) + '</option>').join('')
+        +   (r.owner_uid && !mem.some(m=>m.uid === r.owner_uid)
+              ? '<option value="' + escapeAttr(r.owner_uid) + '" selected>(참가자 아님)</option>' : '')
+        + '</select>'
+        + '<input class="d8-sgoal" maxlength="300" placeholder="이 단계에서 끝낼 것 한 줄" value="' + escapeAttr(r.goal) + '" aria-label="' + escapeAttr(r.label + ' 목표') + '">'
+        + '</div>').join('') + '</div>'
+    + (g.schedule ? '<input class="d8-sreason" maxlength="200" placeholder="고친 이유 한 줄(남는 기록이에요)" aria-label="고친 이유">' : '')
+    + '<p class="d8-serr" role="alert" hidden></p>'
+    + '<div class="modal-btns"><button type="button" class="modal-cancel" data-x="no">닫기</button>'
+    + '<button type="button" class="modal-ok" data-x="go">' + (g.schedule ? '수정 제출' : '제출') + '</button></div></div>';
+  document.body.appendChild(ov);
+  kDateBind(ov, ()=>{ /* 고른 날짜는 data-value 에 담긴다 — 제출할 때 읽는다 */ });
+  const err = ov.querySelector('.d8-serr');
+  const show = (m)=>{ err.textContent = m; err.hidden = !m; };
+  const bye = d8ModalWire(ov, ()=>ov.remove());
+  const close = ()=>bye();
+  ov.querySelector('[data-x="no"]').onclick = close;
+  ov.querySelector('[data-x="go"]').onclick = async(ev)=>{
+    const btn = ev.currentTarget;
+    const stages = [];
+    let bad = '';
+    ov.querySelectorAll('.d8-schedrow').forEach(row=>{
+      const k = row.dataset.k;
+      const s = kDateValue('d8S' + k);
+      const e = kDateValue('d8E' + k);
+      const o = row.querySelector('.d8-sown').value;
+      const goal = row.querySelector('.d8-sgoal').value.trim();
+      if(!s || !e) bad = bad || '시작과 마감을 모두 골라 주세요.';
+      else if(s > e) bad = bad || '시작이 마감보다 늦은 단계가 있어요.';
+      stages.push({ key:k, start:s, end:e, owner_uid:o || null, goal });
+    });
+    if(bad){ show(bad); return; }
+    const fin = setting('kypt.final_date');
+    if(fin && stages[stages.length - 1].end > fin){ show('마지막 마감이 본선 날짜(' + fin + ')보다 늦어요.'); return; }
+    show('');
+    btn.disabled = true;
+    const reasonEl = ov.querySelector('.d8-sreason');
+    const { error } = await sb.rpc('kypt_schedule_submit', {
+      p_problem:p.id, p_stages:stages,
+      p_expected_version: g.schedule ? Number(g.schedule.version) : 0,
+      p_reason: reasonEl ? reasonEl.value.trim() || null : null });
+    btn.disabled = false;
+    if(error){
+      const m = String(error.message || '');
+      if(/STALE/.test(m)){ show('다른 참가자가 방금 고쳤어요. 닫고 다시 열어 주세요.'); d8GateLoad(p.id, true); return; }
+      if(/FORBIDDEN/.test(m)){ show('그 연구의 참가자만 제출할 수 있어요.'); return; }
+      if(/BAD_DATE/.test(m)){ show('날짜를 다시 봐 주세요.'); return; }
+      show('제출하지 못했어요. 잠시 뒤 다시 해 주세요.');
+      return;
+    }
+    close();
+    toast('스케줄을 제출했어요.');
+    await d8GateLoad(p.id, true);
+    if(typeof reload === 'function') reload();
+  };
+}
+function d8PledgeModal(p, reload, viewOnly){
+  const pl = setting('kypt.pledge') || D8_FALLBACK['kypt.pledge'];
+  const lines = Array.isArray(pl.lines) ? pl.lines : D8_FALLBACK['kypt.pledge'].lines;
+  const myName = (state.name || '').trim() || (state.handle || '').trim();
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.innerHTML = '<div class="modal-box d8-pledgebox" style="max-width:560px" role="dialog" aria-modal="true" aria-labelledby="d8PlH">'
+    + '<div class="modal-msg" id="d8PlH">연구 윤리 다짐</div>'
+    + '<ol class="d8-pl">' + lines.map((l, i)=>'<li>'
+        + (viewOnly ? '<span class="d8-plmark">✓</span>' : '<label><input type="checkbox" class="d8-plck" aria-label="' + escapeAttr((i+1) + '번 읽었어요') + '">')
+        + '<span>' + escapeHtml(l) + '</span>' + (viewOnly ? '' : '</label>') + '</li>').join('') + '</ol>'
+    + (viewOnly ? '<p class="kh-dim">이미 다짐했어요. 문구가 바뀌면 다시 받아요.</p>'
+        : '<div class="d8-plsign"><label for="d8PlName">가입할 때 쓴 이름을 그대로 적어 주세요</label>'
+          + '<input id="d8PlName" class="d8-plname" maxlength="40" placeholder="' + escapeAttr(myName || '이름') + '" aria-label="이름 적기">'
+          + '</div><p class="d8-plerr" role="alert" hidden></p>')
+    + '<div class="modal-btns"><button type="button" class="modal-cancel" data-x="no">' + (viewOnly ? '닫기' : '나중에') + '</button>'
+    + (viewOnly ? '' : '<button type="button" class="modal-ok" data-x="go" disabled>다짐하기</button>') + '</div></div>';
+  document.body.appendChild(ov);
+  const bye = d8ModalWire(ov, ()=>ov.remove());
+  const close = ()=>bye();
+  ov.querySelector('[data-x="no"]').onclick = close;
+  if(viewOnly) return;
+  const go = ov.querySelector('[data-x="go"]');
+  const name = ov.querySelector('#d8PlName');
+  const err = ov.querySelector('.d8-plerr');
+  const cks = [...ov.querySelectorAll('.d8-plck')];
+  const sync = ()=>{
+    const all = cks.every(c=>c.checked);
+    const nameOk = name.value.trim().length > 0 && (!myName || name.value.trim() === myName);
+    go.disabled = !(all && nameOk);
+    ov.querySelector('.d8-pl').classList.toggle('full', all);
+  };
+  cks.forEach(c=>{ c.onchange = ()=>{ const li = c.closest('li'); if(li) li.classList.toggle('on', c.checked); sync(); }; });
+  name.addEventListener('input', sync);
+  go.onclick = async()=>{
+    go.disabled = true;
+    const { error } = await sb.rpc('kypt_pledge_sign', { p_problem:p.id, p_name:name.value.trim() });
+    go.disabled = false;
+    if(error){
+      const m = String(error.message || '');
+      err.hidden = false;
+      err.textContent = /NAME_MISMATCH/.test(m) ? '가입할 때 쓴 이름과 달라요. 설정에서 이름을 확인해 주세요.'
+        : /FORBIDDEN/.test(m) ? '그 연구의 참가자만 다짐할 수 있어요.'
+        : '다짐을 저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
+      return;
+    }
+    close();
+    toast('다짐했어요. 이제 쓰기가 열려요.');
+    await d8GateLoad(p.id, true);
+    if(typeof reload === 'function') reload();
+  };
+}
+function d8GateBind(p, pane, canEd, reload){
+  if(!pane) return;
+  pane.querySelectorAll('[data-d8]').forEach(b=>{
+    b.onclick = ()=>{
+      const k = b.dataset.d8;
+      if(k === 'sched') d8ScheduleModal(p, reload);
+      else if(k === 'pledge') d8PledgeModal(p, reload, false);
+      else if(k === 'pledgeview') d8PledgeModal(p, reload, true);
+      else if(k === 'ai') d8AiPanel(p);
+      else if(k === 'vis') d8VisPanel(p, reload);
+    };
+  });
+}
+
+/* ── 5. 공개 범위 — 팀 공간 · 동아리 공개 ───────────────────────────── */
+function d8VisChip(row){
+  if(!row || row.visibility === undefined) return '';
+  return row.visibility === 'club'
+    ? '<span class="d8-vis club" title="동아리 부원 모두가 볼 수 있어요">동아리 공개</span>'
+    : '<span class="d8-vis team" title="이 연구의 참가자만 볼 수 있어요">팀 공간</span>';
+}
+async function d8SetVis(table, id, vis){
+  const { error } = await sb.rpc('kypt_set_visibility', { p_table:table, p_id:id, p_visibility:vis });
+  return !error;
+}
+function d8VisPanel(p, reload){
+  const ws = _kv2[p.id] || {};
+  const rows = []
+    .concat((ws.entries||[]).slice(0, 30).map(e=>({ t:'kypt_entries', id:e.id, label:e.title || '(제목 없음)', kind:'일지', v:e.visibility })))
+    .concat((ws.assets||[]).slice(0, 30).map(a=>({ t:'kypt_assets', id:a.id, label:a.title || a.url || '(이름 없음)', kind:'자료', v:a.visibility })))
+    .filter(r=>r.v !== undefined);
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.innerHTML = '<div class="modal-box d8-visbox" style="max-width:620px" role="dialog" aria-modal="true" aria-labelledby="d8VisH">'
+    + '<div class="modal-msg" id="d8VisH">공개 범위</div>'
+    + '<div class="modal-sub">기본은 팀 공간이에요. 동아리 부원 모두에게 보이게 하려면 공개로 바꿔 주세요.</div>'
+    + (rows.length ? '<div class="d8-vislist">' + rows.map(r=>'<div class="d8-visrow" data-t="' + escapeAttr(r.t) + '" data-id="' + r.id + '">'
+        + '<span class="d8-viskind">' + escapeHtml(r.kind) + '</span>'
+        + '<span class="d8-vistit">' + escapeHtml(String(r.label).slice(0, 70)) + '</span>'
+        + '<span class="v3-seg" role="group" aria-label="공개 범위">'
+        +   '<button type="button" data-v="team" aria-pressed="' + (r.v !== 'club') + '">팀 공간</button>'
+        +   '<button type="button" data-v="club" aria-pressed="' + (r.v === 'club') + '">동아리 공개</button>'
+        + '</span></div>').join('') + '</div>'
+      : '<p class="ch-note">아직 공개 범위를 가진 글이 없어요(145를 실행하면 생겨요).</p>')
+    + '<div class="modal-btns"><button type="button" class="modal-ok" data-x="no">닫기</button></div></div>';
+  document.body.appendChild(ov);
+  const bye = d8ModalWire(ov, ()=>{ ov.remove(); if(typeof reload === 'function') reload(); });
+  const close = ()=>bye();
+  ov.querySelector('[data-x="no"]').onclick = close;
+  ov.querySelectorAll('.d8-visrow').forEach(row=>{
+    row.querySelectorAll('[data-v]').forEach(btn=>{
+      btn.onclick = async()=>{
+        const want = btn.dataset.v;
+        if(btn.getAttribute('aria-pressed') === 'true') return;
+        if(want === 'club' && !confirm('동아리 부원 모두가 볼 수 있게 할까요?')) return;
+        btn.disabled = true;
+        const good = await d8SetVis(row.dataset.t, Number(row.dataset.id), want);
+        btn.disabled = false;
+        if(!good){ toast('바꾸지 못했어요 — 참가자만 바꿀 수 있어요.'); return; }
+        row.querySelectorAll('[data-v]').forEach(b2=>b2.setAttribute('aria-pressed', String(b2.dataset.v === want)));
+        await loadKyptV2(p.id, true);
+      };
+    });
+  });
+}
+
+/* ── 6. 팀 메모 · 연구 화면 위 띠 ───────────────────────────────────── */
+let _d8Memo = {};            // problem_id → rows | null(미적용)
+async function d8MemoLoad(pid, force){
+  if(_d8Memo[pid] !== undefined && !force) return _d8Memo[pid];
+  try{
+    const r = await sb.from('kypt_notes').select('id,problem_id,section,body,pinned,created_by,created_at')
+      .eq('problem_id', pid).eq('section', 'memo').order('created_at', { ascending:false }).limit(20);
+    if(r.error) throw r.error;
+    _d8Memo[pid] = r.data || [];
+  }catch(e){ _d8Memo[pid] = null; }   // 146 미적용
+  return _d8Memo[pid];
+}
+function d8MemoHtml(p, canEd){
+  const rows = _d8Memo[p.id];
+  if(rows === null || rows === undefined) return '';
+  const pinned = rows.filter(r=>r.pinned);
+  const shown = (pinned.length ? pinned : rows).slice(0, 3);
+  return '<section class="d8-memo" aria-label="팀 메모">'
+    + '<div class="d8-mhead"><b>팀 메모</b>'
+    + (canEd ? '<button type="button" class="kw-mini" data-d8m="add">한 줄 붙이기</button>' : '') + '</div>'
+    + (shown.length
+        ? '<ul class="d8-mlist">' + shown.map(r=>'<li' + (r.pinned ? ' class="pin"' : '') + '>'
+            + '<span class="d8-mtxt">' + escapeHtml(String(r.body || '').slice(0, 160)) + '</span>'
+            + '<span class="kh-dim">' + escapeHtml(kyptName(r.created_by)) + '</span>'
+            + (canEd ? '<button type="button" class="d8-mpin" data-d8m="pin" data-id="' + r.id + '" aria-label="'
+                + escapeAttr(r.pinned ? '고정 풀기' : '위에 고정') + '">' + (r.pinned ? '고정됨' : '고정') + '</button>' : '')
+            + '</li>').join('') + '</ul>'
+        : '<p class="kh-dim d8-mnone">팀이 늘 봐야 할 것을 한 줄로 붙여 두세요.</p>')
+    + '</section>';
+}
+/* 현황 탭 맨 위 — 관문 · 팀 메모 · 도구 줄 */
+function d8StatusTopHtml(p, canEd){
+  const g = _d8Gate[p.id];
+  const aiOn = d8On('ai.enabled');
+  const hasVis = !!(_kv2[p.id] && (_kv2[p.id].entries || []).some(e=>e.visibility !== undefined));
+  const acts = []
+    .concat(aiOn ? ['<button type="button" class="kw-mini d8-aibtn" data-d8="ai">AI 도우미</button>'] : [])
+    .concat(hasVis && canEd ? ['<button type="button" class="kw-mini" data-d8="vis">공개 범위</button>'] : []);
+  const spark = d8SparkOfDay((kwCurStage(p.id) || {}).kind || 'general');
+  return (g && !g.no144 ? d8GateHtml(p, canEd) : '')
+    + d8MemoHtml(p, canEd)
+    + (spark ? '<div class="d8-spark"><span class="d8-skind">오늘의 질문</span>'
+        + '<span class="d8-stxt"' + settingAttr('kypt.sparks') + '>' + escapeHtml(spark) + '</span>'
+        + (acts.length ? '<span class="d8-sacts">' + acts.join('') + '</span>' : '') + '</div>'
+      : (acts.length ? '<div class="d8-spark"><span class="d8-sacts">' + acts.join('') + '</span></div>' : ''));
+}
+function d8MemoBind(p, pane, canEd, reload){
+  if(!pane) return;
+  pane.querySelectorAll('[data-d8m]').forEach(b=>{
+    b.onclick = async()=>{
+      if(b.dataset.d8m === 'add'){
+        const box = b.closest('.d8-memo');
+        if(!box || box.querySelector('.d8-min')) return;
+        const row = document.createElement('div');
+        row.className = 'd8-madd';
+        row.innerHTML = '<input class="d8-min" maxlength="300" placeholder="팀이 늘 봐야 할 한 줄 — Enter 저장 · Esc 취소" aria-label="팀 메모 적기">';
+        box.appendChild(row);
+        const inp = row.querySelector('.d8-min');
+        inp.focus();
+        inp.addEventListener('keydown', async(ev)=>{
+          if(ev.key === 'Escape'){ row.remove(); return; }
+          if(ev.key !== 'Enter' || ev.isComposing) return;
+          ev.preventDefault();
+          const v = inp.value.trim();
+          if(!v) { row.remove(); return; }
+          inp.disabled = true;
+          const { error } = await sb.from('kypt_notes')
+            .insert({ problem_id:p.id, section:'memo', body:v, created_by:(state.user && state.user.id) || null });
+          if(error){ inp.disabled = false; toast('붙이지 못했어요 — 참가자만 쓸 수 있어요.'); return; }
+          await d8MemoLoad(p.id, true);
+          if(typeof reload === 'function') reload();
+        });
+        return;
+      }
+      if(b.dataset.d8m === 'pin'){
+        const id = Number(b.dataset.id);
+        const rows = _d8Memo[p.id] || [];
+        const cur = rows.find(r=>Number(r.id) === id);
+        if(!cur) return;
+        b.disabled = true;
+        const { error } = await sb.from('kypt_notes').update({ pinned: !cur.pinned }).eq('id', id);
+        b.disabled = false;
+        if(error){ toast('바꾸지 못했어요.'); return; }
+        await d8MemoLoad(p.id, true);
+        if(typeof reload === 'function') reload();
+      }
+    };
+  });
+}
+
+/* ── 7. 세 칸 보드 (자료함 + 레퍼런스 키트) ─────────────────────────
+   칸: 0 아직 안 읽음 · 1 읽었는데 안 중요 · 2 읽었는데 중요.
+   사람마다 따로. 남의 보드는 '렌즈'로 읽기만 — 상대에게 알림은 가지 않는다. */
+const D8_COLS = [['0','아직 안 읽음'], ['1','읽었는데 안 중요'], ['2','읽었는데 중요']];
+let _d8Board = {};           // problem_id → { rows, no146 }
+let _d8BoardUi = {};         // problem_id → { lens, filter, migrated }
+async function d8BoardLoad(pid, force){
+  if(_d8Board[pid] && !force) return _d8Board[pid];
+  const out = { rows:[], no146:false };
+  try{
+    const r = await sb.from('kypt_ref_board').select('user_id,problem_id,ref_kind,ref_id,col,order_key,in_box')
+      .eq('problem_id', pid);
+    if(r.error) throw r.error;
+    out.rows = r.data || [];
+  }catch(e){ out.no146 = true; }
+  if(!out.no146){
+    try{
+      const e = await sb.from('kypt_refkit_extra').select('id,problem_id,url,kind,title,note,added_by,visibility')
+        .eq('problem_id', pid);
+      out.extra = e.error ? [] : (e.data || []);
+    }catch(e2){ out.extra = []; }
+  }
+  _d8Board[pid] = out;
+  return out;
+}
+async function d8RenderBoard(p, pane, canEd){
+  if(!pane) return;
+  pane.innerHTML = '<div class="d8-skel"></div><div class="d8-skel"></div>';
+  await Promise.all([kv2LoadRefkit(p.id).catch(()=>null), d8BoardLoad(p.id), d8LoadSettings()]);
+  if(!pane.isConnected) return;
+  const st = _d8Board[p.id];
+  if(st.no146){
+    pane.innerHTML = kyptAdminish()
+      ? '<p class="ch-note"><code>146_보드_메모.sql</code>을 실행하면 세 칸 보드가 열려요.</p>'
+      : '<p class="muted">아직 준비 중이에요.</p>';
+    return;
+  }
+  const me = (state.user && state.user.id) || '';
+  const ui = _d8BoardUi[p.id] || (_d8BoardUi[p.id] = { lens:me, filter:'all', migrated:false });
+  /* 처음 한 번 — 예전 읽음 · 별표를 칸으로 옮긴다(멱등) */
+  if(!ui.migrated && ui.lens === me){
+    ui.migrated = true;
+    try{ await sb.rpc('kypt_board_migrate'); await d8BoardLoad(p.id, true); }catch(e){ /* 이관은 다음에 다시 */ }
+    if(!pane.isConnected) return;
+  }
+  const kit = (_kr[p.id] && !_kr[p.id].err) ? (_kr[p.id].refs || []) : [];
+  const extra = st.extra || [];
+  const assets = (_kv2[p.id] && _kv2[p.id].assets) || [];
+  const kitLabel = String(setting('label.kit', 'KIT'));
+  const items = []
+    .concat(kit.map(r=>({ kind:'kit', id:r.id, title:r.title, url:r.url, tag:kitLabel })))
+    .concat(extra.map(r=>({ kind:'extra', id:r.id, title:r.title || r.url, url:r.url, tag:'더 담음' })))
+    .concat(assets.map(a=>({ kind:'asset', id:a.id, title:a.title || a.url || '(이름 없음)', url:a.url, tag:'우리 자료' })));
+  const shown = items.filter(it=>ui.filter === 'all' ? true : ui.filter === 'kit' ? it.kind === 'kit' : it.kind !== 'kit');
+  const mineRows = (_d8Board[p.id].rows || []).filter(r=>r.user_id === ui.lens);
+  const colOf = (it)=>{
+    const row = mineRows.find(r=>r.ref_kind === it.kind && Number(r.ref_id) === Number(it.id));
+    return row ? Number(row.col) : 0;
+  };
+  const mem = kyptMembersOf(p.id);
+  const lensOn = ui.lens !== me;
+  const cols = D8_COLS.map(([c, label])=>{
+    const list = shown.filter(it=>String(colOf(it)) === c);
+    return '<section class="d8-col" data-col="' + c + '" aria-label="' + escapeAttr(label) + '">'
+      + '<h4 class="d8-colh">' + escapeHtml(label) + ' <span class="kv2-cnt">' + list.length + '</span></h4>'
+      + (list.length ? list.slice(0, 200).map(it=>'<article class="d8-card" tabindex="0"'
+          + ' data-k="' + escapeAttr(it.kind) + '" data-id="' + it.id + '" data-col="' + c + '">'
+          + '<span class="d8-ctag ' + (it.kind === 'kit' ? 'kit' : '') + '">' + escapeHtml(it.tag) + '</span>'
+          + (it.url ? '<a class="d8-ctitle" href="' + escapeAttr(it.url) + '" target="_blank" rel="noopener noreferrer">'
+              + escapeHtml(String(it.title || '').slice(0, 120)) + '</a>'
+              : '<span class="d8-ctitle">' + escapeHtml(String(it.title || '').slice(0, 120)) + '</span>')
+          + (lensOn ? '' : '<span class="v3-seg d8-cmove" role="group" aria-label="칸 옮기기">'
+              + D8_COLS.map(([c2, l2])=>'<button type="button" data-mv="' + c2 + '" aria-pressed="' + (c2 === c)
+                  + '" title="' + escapeAttr(l2) + '">' + (Number(c2) + 1) + '</button>').join('')
+              + '</span>')
+          + '</article>').join('')
+        : '<p class="d8-cnone kh-dim">비어 있어요</p>')
+      + '</section>';
+  }).join('');
+  pane.innerHTML = '<div class="d8-btop">'
+    + '<span class="kh-chips" role="group" aria-label="거르기">'
+    +   [['all','전부'],['ours','우리 자료'],['kit', kitLabel]].map(([k, l])=>'<button type="button" class="kh-chip" data-bf="'
+          + k + '" aria-pressed="' + (ui.filter === k) + '">' + escapeHtml(l) + '</button>').join('')
+    + '</span>'
+    + '<label class="d8-lens">렌즈 <select class="kp-stsel" id="d8Lens" aria-label="누구의 보드를 볼지">'
+    +   '<option value="' + escapeAttr(me) + '">나</option>'
+    +   mem.filter(m=>m.uid !== me).map(m=>'<option value="' + escapeAttr(m.uid) + '"'
+          + (ui.lens === m.uid ? ' selected' : '') + '>' + escapeHtml(kyptName(m.uid)) + '</option>').join('')
+    + '</select></label>'
+    + (canEd && !lensOn ? '<span class="d8-badd"><input class="kv2-url" id="d8ExUrl" placeholder="문헌 주소를 붙여 넣고 Enter — 키트에 없는 것도 담아요" aria-label="문헌 더 담기"></span>' : '')
+    + '</div>'
+    + (lensOn ? '<p class="ch-note d8-lensnote">' + escapeHtml(kyptName(ui.lens)) + ' 님의 보드를 보는 중이에요 — 읽기만 돼요. 상대에게 알림은 가지 않아요.</p>' : '')
+    + '<div class="d8-cols">' + cols + '</div>'
+    + '<p class="kh-dim d8-bhint">카드를 고르고 1 · 2 · 3 을 누르면 칸이 옮겨져요. 남의 표시는 보이지 않아요.</p>';
+
+  const redraw = ()=>d8RenderBoard(p, pane, canEd);
+  pane.querySelectorAll('[data-bf]').forEach(b=>{ b.onclick = ()=>{ ui.filter = b.dataset.bf; redraw(); }; });
+  const lens = pane.querySelector('#d8Lens');
+  if(lens) lens.onchange = ()=>{ ui.lens = lens.value; redraw(); };
+  const move = async(kind, id, col)=>{
+    const { error } = await sb.from('kypt_ref_board')
+      .upsert({ user_id:me, problem_id:p.id, ref_kind:kind, ref_id:Number(id), col:Number(col), updated_at:new Date().toISOString() },
+              { onConflict:'user_id,ref_kind,ref_id' });
+    if(error){ toast('옮기지 못했어요.'); return false; }
+    await d8BoardLoad(p.id, true);
+    return true;
+  };
+  pane.querySelectorAll('.d8-card').forEach(card=>{
+    card.querySelectorAll('[data-mv]').forEach(b=>{
+      b.onclick = async(ev)=>{ ev.preventDefault(); ev.stopPropagation();
+        if(b.getAttribute('aria-pressed') === 'true') return;
+        b.disabled = true;
+        const good = await move(card.dataset.k, card.dataset.id, b.dataset.mv);
+        if(good) redraw();
+        else b.disabled = false;
+      };
+    });
+    card.addEventListener('keydown', async(ev)=>{
+      if(lensOn) return;
+      if(!['1','2','3'].includes(ev.key)) return;
+      ev.preventDefault();
+      const good = await move(card.dataset.k, card.dataset.id, String(Number(ev.key) - 1));
+      if(good) redraw();
+    });
+  });
+  const ex = pane.querySelector('#d8ExUrl');
+  if(ex) ex.addEventListener('keydown', async(ev)=>{
+    if(ev.key !== 'Enter' || ev.isComposing) return;
+    ev.preventDefault();
+    const url = ex.value.trim();
+    if(!/^https?:\/\//i.test(url)){ toast('http 로 시작하는 주소를 넣어 주세요.'); return; }
+    ex.disabled = true;
+    const { error } = await sb.from('kypt_refkit_extra')
+      .insert({ problem_id:p.id, url, kind:kv2DetectKind(url) === 'paper' ? 'paper' : 'web',
+                title:kv2Host(url) || url, added_by:(state.user && state.user.id) || null });
+    ex.disabled = false;
+    if(error){ toast('담지 못했어요 — 참가자만 담을 수 있어요.'); return; }
+    ex.value = '';
+    await d8BoardLoad(p.id, true);
+    redraw();
+  });
+}
+
+/* ── 8. 지난 탭 보관(피드백 · 끄적) ─────────────────────────────────── */
+/* 보관으로 바뀐 탭 — 쓰는 칸만 걷어 내고 안내를 얹는다. 지난 글은 그대로 읽힌다(G18). */
+function d8ArchiveLock(pane, what){
+  if(!pane || pane.querySelector('.d8-arch')) return;
+  pane.querySelectorAll('textarea, input[type="text"], input:not([type]), .kv2-tadd, .kv2-aadd, .kw-compose, .kv2-toolbar, button.ch-act')
+      .forEach(el=>{ if(!el.closest('.d8-arch')) el.remove(); });
+  pane.insertAdjacentHTML('afterbegin', d8ArchiveNoteHtml(what));
+}
+function d8ArchiveNoteHtml(what){
+  return '<p class="ch-note d8-arch">' + escapeHtml(what)
+    + '은 이제 새로 쓰지 않고 보관만 해요. 지난 글은 그대로 읽을 수 있어요 — '
+    + (what === '끄적' ? '새 메모는 현황의 [팀 메모]에 적어 주세요.' : '의견은 연구 일지에 댓글 대신 적어 주세요.') + '</p>';
+}
+
+/* ── 9. AI 연구 도우미 ───────────────────────────────────────────────
+   · 켜기 전에는 단추가 아예 없다(ai.enabled). 키가 없으면 서버가 "준비 중"만 돌려준다.
+   · 답에는 늘 'AI 초안' 라벨이 붙고, 담을 때 그 사실이 기록된다(ai_assisted).
+   · 사람 이름은 서버가 A · B · C 로 바꿔 보낸다. 화면에서만 되돌린다. */
+const D8_AI = [
+  ['paper',     '문헌 하나 요약',   '레퍼런스 키트의 문헌을 골라 요지 · 방법 · 쓸 점으로 간추려요.'],
+  ['digest',    '일지 요약본',      '우리 팀 일지를 모아 한 일 · 알게 된 것 · 다음 할 일로 정리해요.'],
+  ['direction', '연구 방향 제안',   '지금까지 기록을 보고 다음에 해 볼 만한 것을 제안해요.'],
+  ['find',      '참고 자료 찾기',   '공개 학술 검색에서 후보를 받아 우리 문제에 맞는 것을 골라요.'],
+  ['present',   '발표 준비 묻기',   '심판이 물을 만한 질문과 필요한 근거를 짚어 줘요.']
+];
+let _d8Usage = null;
+async function d8UsageLoad(force){
+  if(_d8Usage && !force) return _d8Usage;
+  try{
+    const { data, error } = await sb.rpc('kypt_ai_usage');
+    if(error) throw error;
+    _d8Usage = data || null;
+  }catch(e){ _d8Usage = null; }
+  return _d8Usage;
+}
+function d8Unalias(text, table){
+  let out = String(text || '');
+  if(!table) return out;
+  Object.keys(table).sort((a, b)=>b.length - a.length).forEach(k=>{
+    out = out.split(k).join(table[k]);
+  });
+  return out;
+}
+async function d8AiPanel(p){
+  await Promise.all([d8LoadSettings(), d8UsageLoad(true), kv2LoadRefkit(p.id).catch(()=>null)]);
+  const feats = setting('ai.features') || {};
+  const u = _d8Usage || {};
+  const mineToday = u.mine_today || {};
+  const kit = (_kr[p.id] && !_kr[p.id].err) ? (_kr[p.id].refs || []) : [];
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.innerHTML = '<div class="modal-box d8-aibox" style="max-width:640px" role="dialog" aria-modal="true" aria-labelledby="d8AiH">'
+    + '<div class="modal-msg" id="d8AiH">AI 연구 도우미</div>'
+    + '<p class="d8-aiwarn">AI가 만든 글이에요. 숫자와 출처는 꼭 직접 확인하고, 그대로 베껴 쓰지 않아요.</p>'
+    + (u.month_budget !== undefined ? '<p class="kh-dim num">이번 달 ' + Number(u.month_usd || 0).toFixed(3)
+        + ' / ' + Number(u.month_budget).toFixed(2) + ' 달러 · 오늘 동아리 ' + Number(u.club_today || 0)
+        + '/' + Number(u.club_cap || 0) + '번</p>' : '')
+    + '<div class="d8-aifeats">' + D8_AI.filter(f=>feats[f[0]] !== false).map(([k, name, desc])=>
+        '<button type="button" class="d8-aif" data-f="' + k + '">'
+        + '<b>' + escapeHtml(name) + '</b><span>' + escapeHtml(desc) + '</span>'
+        + '<small class="num">오늘 ' + Number(mineToday[k] || 0) + '번 썼어요</small></button>').join('') + '</div>'
+    + '<div class="d8-aipick" hidden><label for="d8AiRef">요약할 문헌</label>'
+    +   '<select class="kp-stsel" id="d8AiRef" aria-label="요약할 문헌">'
+    +   kit.map(r=>'<option value="' + r.id + '">' + escapeHtml(String(r.title || '').slice(0, 60)) + '</option>').join('')
+    +   '</select>'
+    +   '<button type="button" class="modal-ok" id="d8AiGo">요약하기</button></div>'
+    + d9AiQueryRow(p)
+    + '<div class="d8-airesult" aria-live="polite"></div>'
+    + '<div class="modal-btns"><button type="button" class="modal-cancel" data-x="no">닫기</button></div></div>';
+  document.body.appendChild(ov);
+  const bye = d8ModalWire(ov, ()=>ov.remove());
+  const close = ()=>bye();
+  ov.querySelector('[data-x="no"]').onclick = close;
+  const box = ov.querySelector('.d8-airesult');
+  const pick = ov.querySelector('.d8-aipick:not(.d9-aiq)');
+  const qrow = ov.querySelector('.d9-aiq');
+
+  const run = async(feature, target, q)=>{
+    box.innerHTML = '<p class="d8-aiwait">생각하는 중이에요… 30초까지 걸려요.</p>';
+    const r = await callEdge('ai-assist', { feature, problem_id:p.id, target, q });
+    const d = r.data || {};
+    if(!r.ok || !d.ok){
+      const msg = d.error || (r.status === 404
+        ? 'AI 도우미가 아직 배포되지 않았어요.' : '지금은 쓸 수 없어요.');
+      box.innerHTML = '<p class="ch-note">' + escapeHtml(msg) + '</p>'
+        + (d.code === 'PLEDGE_REQUIRED' ? '<button type="button" class="kw-mini" id="d8AiPl">다짐하러 가기</button>' : '');
+      const pl = box.querySelector('#d8AiPl');
+      if(pl) pl.onclick = ()=>{ close(); d8PledgeModal(p, ()=>{ if(typeof route === 'function') route(); }, false); };
+      return;
+    }
+    const text = d8Unalias(d.answer, d.alias);
+    box.innerHTML = '<div class="d8-aians">'
+      + '<div class="d8-aitag">AI 초안' + (d.cached ? ' · 전에 만든 것' : '') + '</div>'
+      + '<div class="d8-aitext">' + escapeHtml(text).replace(/\n/g, '<br>') + '</div>'
+      + '<div class="d8-aiact"><button type="button" class="kw-mini" id="d8AiKeep">오늘 일지에 담기</button>'
+      + '<button type="button" class="kw-mini" id="d8AiCopy">복사</button></div>'
+      + '<p class="kh-dim">담으면 "AI 도움을 받았다"가 같이 적혀요.</p></div>';
+    box.querySelector('#d8AiCopy').onclick = ()=>{
+      try{ navigator.clipboard.writeText(text); toast('복사했어요.'); }
+      catch(e){ toast('복사하지 못했어요 — 글을 직접 골라 복사해 주세요.'); }
+    };
+    box.querySelector('#d8AiKeep').onclick = async(ev)=>{
+      ev.currentTarget.disabled = true;
+      const res = await d8Jot(p.id, '[AI 초안 · ' + feature + ']\n' + text);
+      if(!res.ok){ toast('담지 못했어요.'); ev.currentTarget.disabled = false; return; }
+      try{ await sb.from('kypt_entries').update({ ai_assisted:true }).eq('id', res.id); }
+      catch(e){ /* 145 미적용 — 표시 칸만 없다 */ }
+      toast('오늘 일지에 담았어요.');
+      close();
+      if(typeof route === 'function') route();
+    };
+  };
+  ov.querySelectorAll('.d8-aif').forEach(b=>{
+    b.onclick = ()=>{
+      const f = b.dataset.f;
+      ov.querySelectorAll('.d8-aif').forEach(x=>x.classList.toggle('on', x === b));
+      qrow.hidden = true;
+      if(f === 'paper'){
+        if(!kit.length){ box.innerHTML = '<p class="ch-note">레퍼런스 키트에 문헌이 없어요.</p>'; pick.hidden = true; return; }
+        pick.hidden = false;
+        box.innerHTML = '';
+        ov.querySelector('#d8AiGo').onclick = ()=>run('paper', Number(ov.querySelector('#d8AiRef').value));
+        return;
+      }
+      pick.hidden = true;
+      if(f === 'find'){                                                  /* ★DS-9 */
+        qrow.hidden = false; box.innerHTML = '';
+        const fire = ()=>{ const q = (ov.querySelector('#d9AiQ').value || '').trim();
+          if(!q){ toast('무엇을 찾을지 적어 주세요.'); return; } run('find', null, q); };
+        ov.querySelector('#d9AiQGo').onclick = fire;
+        ov.querySelector('#d9AiQ').addEventListener('keydown', (ev)=>{
+          if(ev.key === 'Enter' && !ev.isComposing){ ev.preventDefault(); fire(); } });
+        return;
+      }
+      run(f, null);
+    };
+  });
+}
+/* AI 사용 기록 화면 (#//kypt/ai) — 요약은 모두에게, 본문은 볼 수 있는 사람에게만 */
+async function renderKyptAi(){
+  const _nav = _navSeq;
+  $('#doc').innerHTML = '<div class="kh"><div class="d8-skel"></div><div class="d8-skel"></div></div>';
+  await Promise.all([d8LoadSettings(), d8UsageLoad(true), loadKypt().catch(()=>null), kyptLoadPeople().catch(()=>null)]);
+  if(_nav !== _navSeq) return;
+  let rows = null;
+  try{
+    const { data, error } = await sb.rpc('kypt_ai_log_list', { p_from:null, p_to:null, p_limit:200 });
+    if(error) throw error;
+    rows = data || [];
+  }catch(e){ rows = null; }
+  if(_nav !== _navSeq) return;
+  const u = _d8Usage || {};
+  const head = '<section class="kh-card d8-mhead"><div class="d8-mtitle"><h1>AI 사용 기록</h1>'
+    + '<p class="kh-dim">누가 · 언제 · 무엇에 썼는지는 모두가 봐요. 물은 글과 답은 그 자료를 볼 수 있는 사람만 봐요.</p></div>'
+    + (u.month_budget !== undefined ? '<p class="num kh-dim">이번 달 ' + Number(u.month_usd || 0).toFixed(3)
+        + ' / ' + Number(u.month_budget).toFixed(2) + ' 달러</p>' : '') + '</section>';
+  const nameOf = Object.fromEntries(D8_AI.map(f=>[f[0], f[1]]));
+  const body = rows === null
+    ? (kyptAdminish() ? '<p class="ch-note"><code>147_ai기록.sql</code>을 실행하면 기록이 보여요.</p>' : '<p class="muted">아직 준비 중이에요.</p>')
+    : (rows.length ? '<div class="d8-ailist">'
+      + '<div class="d8-airow head" aria-hidden="true"><span>누가</span><span>무엇을</span><span>어느 연구</span>'
+      + '<span>언제</span><span>토큰 · 달러</span><span>결과</span><span></span></div>'
+      + rows.map(r=>'<div class="d8-airow" data-id="' + r.id + '">'
+        + '<span class="d8-aiwho">' + escapeHtml(r.who || '회원') + '</span>'
+        + '<span class="d8-aift">' + escapeHtml(nameOf[r.feature] || r.feature) + '</span>'
+        + '<span class="kh-dim">' + escapeHtml(r.problem_no ? r.problem_no + '번 문제' : '—') + '</span>'
+        + '<span class="kh-dim num">' + escapeHtml(timeAgo(r.created_at)) + '</span>'
+        + '<span class="kh-dim num">' + Number(r.in_tok || 0) + '/' + Number(r.out_tok || 0) + ' · '
+          + Number(r.cost_usd || 0).toFixed(4) + '</span>'
+        + '<span class="d8-aist' + (r.status === 'ok' ? '' : ' off') + '">'
+          + escapeHtml(r.refused ? '거절' : r.cached ? '다시 씀' : r.status === 'ok' ? '됨' : r.status === 'limited' ? '한도' : '실패')
+        + '</span>'
+        + (r.readable ? '<button type="button" class="kw-mini" data-open="' + r.id + '">내용 보기</button>'
+            : '<span class="kh-dim">팀 공간</span>')
+        + '</div>').join('') + '</div>'
+      : '<p class="kh-dim kh-none">아직 쓴 기록이 없어요.</p>');
+  $('#doc').innerHTML = '<div class="kh d8-ai"><a class="kp-back" href="#//kypt">← KYPT</a>' + head
+    + '<section class="kh-card kh-pad">' + body + '</section></div>';
+  const root = $('#doc');
+  root.querySelectorAll('[data-open]').forEach(b=>{
+    b.onclick = async()=>{
+      const id = Number(b.dataset.open);
+      b.disabled = true;
+      const { data, error } = await sb.from('kypt_ai_log').select('prompt_text,answer_text,redacted_at,redacted_reason').eq('id', id).maybeSingle();
+      b.disabled = false;
+      if(error || !data){ toast('내용을 읽지 못했어요.'); return; }
+      const row = b.closest('.d8-airow');
+      const box = document.createElement('div');
+      box.className = 'd8-aibody';
+      box.innerHTML = data.redacted_at
+        ? '<p class="ch-note">가려진 기록 · 사유: ' + escapeHtml(data.redacted_reason || '') + '</p>'
+        : '<div class="d8-aiq"><b>물은 글</b><pre>' + escapeHtml(String(data.prompt_text || '').slice(0, 4000)) + '</pre></div>'
+          + '<div class="d8-aia"><b>답</b><pre>' + escapeHtml(String(data.answer_text || '').slice(0, 4000)) + '</pre></div>'
+          + (isOwner() ? '<button type="button" class="kw-mini" data-redact="' + id + '">이 기록 가리기</button>' : '');
+      if(row) row.insertAdjacentElement('afterend', box);
+      b.remove();
+      const rb = box.querySelector('[data-redact]');
+      if(rb) rb.onclick = async()=>{
+        const why = prompt('가리는 이유를 적어 주세요(기록에 남아요).');
+        if(!why || why.trim().length < 2) return;
+        const r2 = await sb.rpc('kypt_ai_log_redact', { p_id:id, p_reason:why.trim() });
+        if(r2.error){ toast('가리지 못했어요.'); return; }
+        toast('가렸어요.');
+        renderKyptAi();
+      };
+    };
+  });
+  d8PencilInit();
+  buildNav('main');
+  window.scrollTo(0, 0);
+}
+
+/* ===================== 세션 DS-9 (2026-12-04 KST) =====================
+   이동(화면과 화면 사이)을 매끄럽게 하고, 누를 수 있는 것이 눌릴 것처럼 보이게 한다.
+
+   무엇이 문제였나 — 실제 브라우저로 25개 화면 · 523개 간선을 전부 눌러 본 결과:
+   ① **KYPT 대문이 둘이었다.** '#//main'은 새 대문, '#//kypt'는 예전 목록. 연구 화면에서
+      [← KYPT]를 누르면 대문과 다른 화면이 떴다(사용자 신고). → 예전 목록을 지우고 하나로 합쳤다.
+   ② **연구 화면의 탭이 주소에 없었다.** localStorage에만 있어서 링크로 특정 탭을 열 수 없고,
+      새로고침·뒤로 가기가 엉뚱하게 굴었다. → '#//kypt/<연도>/<번호>/t/<탭>'으로 주소에 넣었다.
+   ③ **숨겨 두고 배선만 남은 단추가 여럿이었다.** → 지웠다(설정에서 되살릴 수 있는 기능 스위치는 그대로).
+   ===================================================================== */
+
+/* ── 1. 연구 화면 탭을 주소에 ──────────────────────────────────────── */
+const KV2_TABS = ['status', 'entries', 'assets', 'refkit', 'board', 'notes', 'feedback'];
+const KV2_TAB_LABEL = { status:'현황', entries:'연구일지', assets:'자료함', refkit:'레퍼런스 키트',
+                        board:'보드', notes:'끄적', feedback:'피드백' };
+/* 지금 보는 탭을 주소에 적는다. replaceState 라서 뒤로 가기는 '탭'이 아니라 '화면'을 되돌린다 —
+   탭마다 기록을 쌓으면 뒤로 가기를 열 번 눌러도 화면을 못 떠난다. */
+function kv2SyncHash(p, tab){
+  if(!p || p.year == null || p.no == null) return;
+  const want = '#//kypt/' + p.year + '/' + p.no + (tab && tab !== 'status' ? '/t/' + tab : '');
+  if(location.hash === want) return;
+  try{
+    history.replaceState(history.state, '', want);
+    _lastGoodHash = want;                       // 길 안내가 기억하는 '마지막 성공 주소'도 같이
+  }catch(e){ /* 주소를 못 바꾸는 환경 — 탭은 그대로 동작한다 */ }
+}
+/* 다른 화면에서 특정 탭으로 바로 보내는 길. 대문의 '오늘의 한 조각'이 이걸 쓴다. */
+function kv2TabHash(p, tab){
+  if(!p) return '#//kypt';
+  return '#//kypt/' + p.year + '/' + p.no + (tab && tab !== 'status' ? '/t/' + tab : '');
+}
+
+/* ── 2. 누를 수 있는 것이 눌릴 것처럼 ───────────────────────────────
+   마우스를 올리면 뜨고, 누르면 들어가고, 키보드로 고르면 테두리가 선다.
+   손가락에는 '길게 누름' 표시가 뜨지 않게 하고(한 번 눌러 바로 열리게), 누르는 순간 바로 반응한다.
+   ★동작 줄이기(prefers-reduced-motion)를 켠 사람에게는 움직임 없이 색만 바뀐다 — CSS가 처리. */
+function d9PressInit(){
+  if(window.__d9Press) return;
+  window.__d9Press = true;
+  const SEL = '.kh-card, .kh-tile, .kh-ccard, .kp-row, .kp-cell, .d8-card, .d8-mrow, .d8-aif,'
+    + ' .kp-tab, .bn-item, .navbtn, .kh-chip, .kw-mini, .ch-act, .modal-ok, .modal-cancel,'
+    + ' .v3-seg button, .d8-dcta, .kh-linkbtn, .sh-toc a, .sh-toc button, .kh-mini, .kp-chip';
+  const on = (ev) => {
+    const el = ev.target && ev.target.closest && ev.target.closest(SEL);
+    if(!el || el.hasAttribute('disabled')) return;
+    el.classList.add('d9-press');
+  };
+  const off = () => {
+    document.querySelectorAll('.d9-press').forEach(el => el.classList.remove('d9-press'));
+  };
+  document.addEventListener('pointerdown', on, { passive:true });
+  ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(t =>
+    document.addEventListener(t, off, { passive:true }));
+  /* 키보드로 돌아다니는 사람에게만 초점 테두리를 보여 준다(마우스 쓸 때는 안 보이게) */
+  document.addEventListener('keydown', (ev) => {
+    if(ev.key === 'Tab') document.body.classList.add('d9-kbd');
+  });
+  document.addEventListener('pointerdown', () => document.body.classList.remove('d9-kbd'), { passive:true });
+}
+
+/* ── 3. 지금 어디에 있는지 ──────────────────────────────────────────
+   위 메뉴 · 아래 메뉴 · 목차에서 '지금 보는 곳'이 분명히 보여야 길을 잃지 않는다.
+   setBotnavActive 가 아래 메뉴를 칠하고, 이건 위 메뉴를 칠한다. */
+const D9_TOPNAV = { kypt:'kyptBtn', docs:'docsBtn', lab:'labBtn' };
+function d9MarkTopNav(act){
+  const want = D9_TOPNAV[String(act || '')] || '';
+  Object.keys(D9_TOPNAV).forEach(k => {
+    const b = document.getElementById(D9_TOPNAV[k]);
+    if(!b) return;
+    const on = D9_TOPNAV[k] === want;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-current', on ? 'page' : 'false');
+  });
+  const ib = document.getElementById('inboxBtn');
+  if(ib){ const on = /^(inbox|dm\/)/.test(String(location.hash||'').replace('#//',''));
+          ib.classList.toggle('on', on); ib.setAttribute('aria-current', on ? 'page' : 'false'); }
+}
+
+/* ── 5. 밝기 전환 ──────────────────────────────────────────────────
+   위 메뉴의 야간 단추를 지우면서 그 자리를 대신한다. 설정 화면과 [나] 메뉴의
+   '밝기' 고르개가 둘 다 이 함수를 부른다 — 예전엔 두 곳 모두 야간 단추를 대신
+   눌러 주는 방식이라, 단추가 사라지자 밝기 전환이 조용히 멈췄다(DS-9에서 발견). */
+function d9SetTheme(dark){
+  const now = document.body.classList.contains('dark');
+  if(!!dark === now) return;
+  document.body.classList.toggle('dark', !!dark);
+  try{ localStorage.setItem('anda_theme', dark ? 'dark' : 'light'); }catch(e){ /* 저장소 불가 — 이번만 적용 */ }
+  if(typeof route === 'function') route();       // 지금 화면만 다시 그려 색을 반영
+}
+
+/* ── 4. AI 창 마무리 ────────────────────────────────────────────────
+   '참고 자료 찾기'는 무엇을 찾을지 사람이 적을 수 있어야 쓸모가 있다.
+   기본값으로 연구주제 제목을 넣어 두고, 고치고 싶으면 고친다. */
+function d9AiQueryRow(p){
+  const q = (p && (p.title_ko || p.title)) ? String(p.title_ko || p.title) : '';
+  return '<div class="d8-aipick d9-aiq" hidden>'
+    + '<label for="d9AiQ">무엇을 찾을까요</label>'
+    + '<input id="d9AiQ" class="kv2-url" maxlength="200" value="' + escapeAttr(q) + '" aria-label="찾을 내용">'
+    + '<button type="button" class="modal-ok" id="d9AiQGo">찾기</button></div>';
+}
 
 init();
 </script>
@@ -36209,7 +37370,7 @@ body.fx-flat .kh-ccard:hover{ transform:none; }
 /* ── 위 메뉴 (넓은 화면) ── */
 @media(min-width:769px){
   .topbar .navmore-wrap, .topbar .navmore-pop{ display:contents !important; }
-  .topbar .navbtn.navmore-btn, .topbar #directoryBtn, .topbar #storyBtn, .topbar .mode, .topbar #userlabel{ display:none !important; }
+  .topbar .navbtn.navmore-btn{ display:none !important; }
   .topbar .navkypt{ order:1; } .topbar #docsBtn{ order:2; } .topbar #toolsBtn{ order:3; } .topbar #labBtn{ order:4; }
   .topbar #inboxBtn{ order:5; margin-left:6px; } .topbar .usermenu{ order:6; }
   .topbar #docsBtn .nbi, .topbar #toolsBtn .nbi, .topbar #labBtn .nbi{ display:none; }
@@ -36219,12 +37380,11 @@ body.fx-flat .kh-ccard:hover{ transform:none; }
 }
 /* ── 위 메뉴 (폰 · 좁은 폭): 아래 메뉴가 KYPT · 문서 · 도구 · 물리실 · 나 ── */
 @media(max-width:768px){
-  .topbar #kyptBtn, .topbar #labBtn, .topbar #toolsBtn, .topbar #storyBtn, .topbar #directoryBtn, .topbar .mode{ display:none !important; }
+  .topbar #kyptBtn, .topbar #labBtn, .topbar #toolsBtn{ display:none !important; }
   .topbar #inboxBtn{ display:inline-flex !important; order:2; margin-left:auto; }
   .topbar #inboxBtn .nav-badge{ position:absolute; top:-3px; right:-3px; }
 }
 /* ── 나 메뉴 ── */
-.usermenu-drop .um-old{ display:none !important; }
 .usermenu-drop .um-head{ display:flex; flex-direction:column; padding:12px 15px 10px; background:var(--card); border:1px solid var(--border); border-bottom:0; border-radius:8px 8px 0 0; line-height:1.35; }
 .usermenu-drop .um-head:empty{ display:none; }
 .usermenu-drop .um-head b{ font-size:14px; } .usermenu-drop .um-head small{ font-size:11.5px; color:var(--text-dim); }
@@ -36462,6 +37622,279 @@ body.dark .kf-cap.again{ background:repeating-linear-gradient(135deg, rgba(237,2
   .kf-add{ flex-wrap:wrap; } .kf-add .kv2-url{ flex:1 1 100%; }
 }
 .kwl .kw-mini, .kwl .kw-goalset{ white-space:nowrap; flex:none; }
+</style>
+<style id="anda-ds8-css">
+/* ===== 세션 DS-8 — 오늘의 한 조각 · 내 기록 · 관문 · 공개 범위 · 보드 · AI =====
+   · 토큰 이름은 그대로 쓰고 값만 쓴다(G12). 새 토큰은 만들지 않았다.
+   · 빨강(--accent)은 한 화면에 하나뿐이어야 하므로 이 파일에서는 '지금 막힌 것'(관문 닫힘) 한 군데에만 쓴다.
+     나머지 강조는 먹색(--ink · --accent-3)과 경계선으로만 한다.
+   · 활동량 색 농도 · 잔디 · 순위 막대는 만들지 않는다(사용자 확정). */
+
+/* ── 공통 ── */
+.d8-skel{ height:92px; border-radius:var(--r-3); background:linear-gradient(90deg, var(--box-bg), var(--card), var(--box-bg)); background-size:200% 100%; animation:d8sk 1.1s linear infinite; margin-bottom:16px; }
+@keyframes d8sk{ to{ background-position:-200% 0; } }
+@media(prefers-reduced-motion:reduce){ .d8-skel{ animation:none; } }
+
+/* ── 오늘의 한 조각 ── */
+.d8-daily{ padding:18px 20px; display:flex; flex-direction:column; gap:10px; }
+.d8-dtop{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.d8-dkind{ font-size:11.5px; font-weight:700; letter-spacing:.08em; color:var(--text-dim); text-transform:none; }
+.d8-ddate{ font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
+.d8-dmain{ display:flex; flex-direction:column; gap:4px; }
+.d8-dlabel{ font-size:12.5px; font-weight:650; color:var(--ink); }
+.d8-dbody{ margin:0; font-size:17px; line-height:1.55; color:var(--text); word-break:keep-all; overflow-wrap:anywhere; }
+.d8-dnote{ margin:0; font-size:12.5px; color:var(--text-dim); }
+.d8-dcta{ align-self:flex-start; font-size:13px; font-weight:650; color:var(--ink); border-bottom:1px solid var(--border-strong); padding-bottom:1px; }
+.d8-dcta:hover{ color:var(--text); border-color:var(--text); }
+.d8-jot{ display:flex; gap:8px; align-items:stretch; margin-top:2px; }
+.d8-jotin{ flex:1 1 auto; min-width:0; min-height:40px; padding:8px 12px; font:inherit; font-size:14px;
+  border:1px solid var(--border-strong); border-radius:9px; background:var(--card); color:var(--text); }
+.d8-jotin:focus-visible{ outline:2px solid var(--link); outline-offset:1px; }
+.d8-jhint{ margin:0; font-size:12px; color:var(--text-dim); }
+@media(max-width:640px){ .d8-jot{ flex-wrap:wrap; } .d8-jotin{ flex:1 1 100%; } }
+
+/* ── 내 기록 ── */
+.d8-mine .kp-back{ display:inline-block; margin-bottom:12px; }
+.d8-mhead{ padding:18px 20px; display:flex; flex-direction:column; gap:12px; }
+.d8-mtitle h1{ margin:0; padding:0; border:0; font-size:22px; letter-spacing:-.02em; }
+.d8-mtitle p{ margin:4px 0 0; }
+.d8-echo{ margin-top:16px; }
+.d8-mgroup{ margin-bottom:18px; }
+.d8-mdayhead{ font-size:12.5px; font-weight:700; color:var(--text); padding:6px 0; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
+.d8-mrow{ display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:baseline; padding:9px 2px; border-bottom:1px solid var(--border); color:var(--text); }
+.d8-mrow:hover{ background:var(--box-bg); }
+.d8-mkind, .d8-mday{ font-size:11.5px; color:var(--text-dim); white-space:nowrap; }
+.d8-mtit{ min-width:0; font-size:14px; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+.d8-mtit small{ display:block; font-size:12px; color:var(--text-dim); }
+.d8-mwhich{ font-size:11.5px; white-space:nowrap; }
+
+/* ── 관문 ── */
+.d8-gate{ border:1px solid var(--border); border-radius:var(--r-3); background:var(--box-bg); padding:12px 14px; margin-bottom:16px; display:flex; flex-direction:column; gap:8px; }
+.d8-gate.shut{ border-color:var(--border-strong); background:var(--card); box-shadow:inset 3px 0 0 var(--ink); }
+.d8-ghead{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12.5px; }
+.d8-gok{ font-weight:650; color:var(--ok); }
+/* 빨강은 한 화면에 하나(연구 흐름의 '가장 가까운 점검')라는 약속을 지키려고 먹색으로 강조한다 */
+.d8-gshut{ font-weight:700; color:var(--ink); }
+.d8-gline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; }
+.d8-gline b{ flex:none; min-width:112px; font-weight:650; }
+.d8-gline span{ flex:1 1 auto; min-width:0; color:var(--text-dim); word-break:keep-all; }
+.d8-gline.done b::before{ content:'✓ '; color:var(--ok); }
+.d8-gate .kw-mini{ align-self:center; }
+.d8-gate .kw-mini.primary{ border-color:var(--border-strong); color:var(--text); font-weight:650; }
+
+/* ── 스케줄 제출 ── */
+.d8-schedrows{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.d8-schedrow{ display:grid; grid-template-columns:minmax(96px,auto) auto 12px auto minmax(90px,auto); gap:8px; align-items:center; }
+.d8-schedrow .d8-sgoal{ grid-column:1 / -1; }
+.d8-sname{ font-size:13px; font-weight:650; white-space:nowrap; }
+.d8-sdash{ color:var(--text-dim); text-align:center; }
+.d8-schedrow .d8-sgoal, .d8-sreason{ font:inherit; font-size:13px; min-height:36px; padding:5px 9px; border:1px solid var(--border-strong); border-radius:7px; background:var(--card); color:var(--text); }
+.d8-schedrow .kdate{ min-width:0; }
+.d8-sreason{ width:100%; margin-top:6px; }
+.d8-serr{ margin:8px 0 0; font-size:12.5px; color:var(--accent); }
+@media(max-width:640px){ .d8-schedrow{ grid-template-columns:1fr 1fr; } .d8-sname{ grid-column:1 / -1; } .d8-sdash{ display:none; } }
+
+/* ── 다짐 ── */
+.d8-pl{ margin:12px 0; padding:0 0 0 2px; list-style:none; counter-reset:d8pl; display:flex; flex-direction:column; gap:2px; }
+.d8-pl li{ counter-increment:d8pl; position:relative; padding:9px 10px 9px 12px; border-radius:8px; border:1px solid transparent; }
+.d8-pl li::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:0; background:var(--ink); border-radius:2px; transition:width var(--dur-2) var(--ease); }
+.d8-pl li.on::before{ width:3px; }
+.d8-pl label{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; line-height:1.55; cursor:pointer; word-break:keep-all; }
+.d8-pl input[type="checkbox"]{ margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--ink); }
+.d8-pl.full{ box-shadow:inset 0 0 0 1px var(--border-strong); border-radius:10px; }
+.d8-plmark{ color:var(--ok); font-weight:700; margin-right:8px; }
+.d8-plsign{ margin-top:10px; }
+.d8-plsign label{ display:block; font-size:12.5px; color:var(--text-dim); margin-bottom:5px; }
+.d8-plname{ width:100%; font:inherit; min-height:40px; padding:8px 12px; border:1px solid var(--border-strong); border-radius:8px; background:var(--card); color:var(--text); }
+.d8-plerr{ margin:8px 0 0; font-size:12.5px; color:var(--accent); }
+@media(prefers-reduced-motion:reduce){ .d8-pl li::before{ transition:none; } }
+
+/* ── 팀 메모 · 오늘의 질문 띠 ── */
+.d8-memo{ border:1px solid var(--border); border-radius:var(--r-3); padding:10px 14px; margin-bottom:12px; background:var(--card); }
+.d8-memo .d8-mhead{ flex-direction:row; align-items:center; justify-content:space-between; gap:8px; padding:0; font-size:13px; }
+.d8-mlist{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; }
+.d8-mlist li{ display:flex; gap:8px; align-items:baseline; font-size:13px; padding:3px 0; }
+.d8-mlist li.pin .d8-mtxt{ font-weight:650; }
+.d8-mtxt{ flex:1 1 auto; min-width:0; word-break:keep-all; overflow-wrap:anywhere; }
+.d8-mpin{ font:inherit; font-size:11.5px; color:var(--text-dim); background:transparent; border:1px solid var(--border); border-radius:6px; padding:1px 7px; cursor:pointer; flex:none; }
+.d8-mnone{ margin:6px 0 0; font-size:12.5px; }
+.d8-madd{ margin-top:8px; }
+.d8-min{ width:100%; font:inherit; font-size:13px; min-height:36px; padding:6px 10px; border:1px solid var(--border-strong); border-radius:8px; background:var(--card); color:var(--text); }
+.d8-spark{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:9px 14px; margin-bottom:14px;
+  border:1px dashed var(--border-strong); border-radius:var(--r-3); background:var(--box-bg); }
+.d8-skind{ font-size:11.5px; font-weight:700; color:var(--text-dim); flex:none; }
+.d8-stxt{ flex:1 1 220px; min-width:0; font-size:13.5px; line-height:1.5; color:var(--text); word-break:keep-all; }
+.d8-sacts{ display:flex; gap:6px; flex:none; }
+.d8-aibtn{ border-color:var(--border-strong); }
+
+/* ── 공개 범위 ── */
+.d8-vis{ display:inline-block; font-size:11px; font-weight:650; padding:1px 6px; border-radius:5px; margin-right:6px; border:1px solid var(--border); color:var(--text-dim); background:var(--card); }
+.d8-vis.club{ border-color:var(--border-strong); color:var(--text); }
+.d8-vislist{ display:flex; flex-direction:column; gap:2px; margin:10px 0; max-height:52vh; overflow:auto; }
+.d8-visrow{ display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:7px 2px; border-bottom:1px solid var(--border); }
+.d8-viskind{ font-size:11.5px; color:var(--text-dim); white-space:nowrap; }
+.d8-vistit{ min-width:0; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.v3-seg button[aria-pressed="true"]{ background:var(--card); color:var(--text); font-weight:650; box-shadow:var(--sh-1); }
+
+/* ── 세 칸 보드 ── */
+.d8-btop{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.d8-lens{ font-size:12.5px; color:var(--text-dim); display:inline-flex; gap:6px; align-items:center; }
+.d8-badd{ flex:1 1 240px; min-width:0; display:flex; }
+.d8-badd .kv2-url{ width:100%; }
+.d8-lensnote{ margin-bottom:10px; }
+.d8-cols{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; align-items:start; }
+.d8-col{ border:1px solid var(--border); border-radius:var(--r-3); background:var(--box-bg); padding:10px; min-height:120px; }
+.d8-colh{ margin:0 0 8px; padding:0; border:0; font-size:12.5px; font-weight:700; color:var(--text-dim); }
+.d8-card{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:7px; display:flex; flex-direction:column; gap:5px; }
+.d8-card:focus-visible{ outline:2px solid var(--link); outline-offset:1px; }
+.d8-ctag{ font-size:10.5px; font-weight:700; color:var(--text-dim); letter-spacing:.04em; }
+.d8-ctag.kit{ color:var(--ink); }
+.d8-ctitle{ font-size:13px; line-height:1.45; color:var(--text); word-break:keep-all; overflow-wrap:anywhere; }
+a.d8-ctitle:hover{ text-decoration:underline; }
+.d8-cmove{ align-self:flex-start; }
+.d8-cmove button{ min-width:26px; font-variant-numeric:tabular-nums; }
+.d8-cnone{ font-size:12.5px; padding:6px 2px; }
+.d8-bhint{ margin-top:10px; font-size:12px; }
+@media(max-width:900px){ .d8-cols{ grid-template-columns:1fr; } }
+
+/* ── AI ── */
+.d8-aiwarn{ margin:0 0 10px; font-size:12.5px; color:var(--text-dim); border-left:2px solid var(--ink); padding-left:9px; }
+.d8-aifeats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
+.d8-aif{ text-align:left; font:inherit; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:9px 11px; cursor:pointer; display:flex; flex-direction:column; gap:2px; }
+.d8-aif:hover{ border-color:var(--border-strong); }
+.d8-aif.on{ border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+.d8-aif b{ font-size:13.5px; }
+.d8-aif span{ font-size:12px; color:var(--text-dim); line-height:1.45; word-break:keep-all; }
+.d8-aif small{ font-size:11px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
+.d8-aipick{ display:flex; gap:8px; align-items:center; margin:8px 0; flex-wrap:wrap; }
+/* display 를 준 요소는 hidden 속성만으로 숨지 않는다 — 반드시 함께 적는다 */
+.d8-aipick[hidden]{ display:none; }
+.d8-aipick label{ font-size:12.5px; color:var(--text-dim); }
+.d8-aipick select{ flex:1 1 200px; min-width:0; }
+.d8-airesult{ margin-top:8px; }
+.d8-aiwait{ font-size:13px; color:var(--text-dim); }
+.d8-aians{ border:1px solid var(--border); border-radius:10px; padding:11px 13px; background:var(--box-bg); }
+.d8-aitag{ display:inline-block; font-size:11px; font-weight:700; color:var(--card); background:var(--ink); border-radius:5px; padding:1px 7px; margin-bottom:7px; }
+.d8-aitext{ font-size:13.5px; line-height:1.65; color:var(--text); word-break:keep-all; overflow-wrap:anywhere; max-height:46vh; overflow:auto; }
+.d8-aiact{ display:flex; gap:6px; margin-top:9px; }
+.d8-ailist{ display:flex; flex-direction:column; }
+.d8-airow{ display:grid; grid-template-columns:minmax(64px,auto) minmax(90px,auto) auto auto auto auto auto; gap:10px; align-items:baseline; padding:8px 2px; border-bottom:1px solid var(--border); font-size:12.5px; }
+.d8-airow.head{ font-size:11px; color:var(--text-dim); font-weight:650; border-bottom:1px solid var(--border-strong); }
+.d8-aiwho{ font-weight:650; }
+.d8-aift{ color:var(--text); }
+.d8-aist{ font-weight:650; color:var(--ok); }
+.d8-aist.off{ color:var(--text-dim); }
+.d8-aibody{ border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin:6px 0 12px; background:var(--box-bg); }
+.d8-aibody pre{ white-space:pre-wrap; word-break:break-word; font:inherit; font-size:12.5px; margin:4px 0 10px; color:var(--text); }
+.d8-aibody b{ font-size:12px; color:var(--text-dim); }
+@media(max-width:700px){ .d8-aifeats{ grid-template-columns:1fr; }
+  .d8-airow{ grid-template-columns:1fr auto; row-gap:2px; } }
+
+/* ── owner 연필 ── */
+.d8-pencil{ position:absolute; z-index:1300; width:26px; height:26px; display:grid; place-items:center;
+  border:1px solid var(--border-strong); border-radius:7px; background:var(--card); color:var(--text-dim);
+  box-shadow:var(--sh-1); cursor:pointer; font-size:11px; padding:0; }
+.d8-pencil:hover{ color:var(--text); }
+.d8-setin{ width:100%; font:inherit; font-size:inherit; padding:4px 8px; border:1px solid var(--border-strong);
+  border-radius:7px; background:var(--card); color:var(--text); }
+.d8-sethint{ display:block; font-size:11px; color:var(--text-dim); margin-top:3px; }
+[data-setting]{ position:relative; }
+
+/* ── 보관 안내 ── */
+.d8-arch{ border-left:2px solid var(--border-strong); padding-left:9px; }
+</style>
+<style id="anda-ds9-css">
+/* ===== 세션 DS-9 — 누를 수 있는 것이 눌릴 것처럼 보이게 =====
+   원칙 네 가지
+   ① 올리면 뜬다(hover)  — 마우스에만. 손가락에는 hover가 '붙어' 버리므로 @media(hover:hover)로 가둔다.
+   ② 누르면 들어간다(press) — 손가락·마우스 모두. pointerdown 순간 바로(.d9-press), 떼면 돌아온다.
+   ③ 키보드로 고르면 테두리(focus) — 키보드를 쓴 사람에게만(body.d9-kbd). 마우스 쓸 때는 안 보인다.
+   ④ 지금 여기(current)  — 선택된 탭 · 메뉴는 색 하나만으로 말하지 않고 두께 · 선으로도 말한다.
+   빨강(--accent)은 한 화면에 하나라는 약속을 지킨다 — 여기서는 '지금 보는 곳' 표시에만 쓴다.
+   동작 줄이기를 켠 사람에게는 움직임 없이 색만 바뀐다(맨 아래). */
+
+/* ── 공통: 손가락이 길게 눌러도 회색 네모가 안 뜨게 ── */
+.kh-card, .kh-tile, .kh-ccard, .kp-row, .kp-cell, .kp-tab, .bn-item, .navbtn, .kh-chip,
+.kw-mini, .ch-act, .modal-ok, .modal-cancel, .v3-seg button, .d8-card, .d8-mrow, .d8-aif,
+.d8-dcta, .kh-linkbtn, .kh-mini, .sh-toc a, .sh-toc button, .d8-mpin, .kp-chip{
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+
+/* ── ② 누름: 어디를 눌러도 같은 느낌 ── */
+.d9-press{ transform:scale(.975) !important; filter:brightness(.97); transition:transform .06s ease, filter .06s ease !important; }
+.kh-card.d9-press, .kh-tile.d9-press, .kh-ccard.d9-press, .d8-card.d9-press{ transform:scale(.99) !important; }
+.kp-tab.d9-press, .bn-item.d9-press, .v3-seg button.d9-press{ transform:scale(.94) !important; }
+
+/* ── ③ 키보드 초점: 키보드를 쓴 사람에게만 ── */
+body.d9-kbd :focus-visible{ outline:2px solid var(--link); outline-offset:2px; border-radius:7px; }
+body:not(.d9-kbd) :focus{ outline:none; }
+body:not(.d9-kbd) :focus-visible{ outline:none; }
+
+/* ── 올리면 뜬다 (마우스가 있는 기기에서만) ── */
+@media(hover:hover) and (pointer:fine){
+  .kh-tile, .kh-ccard, .d8-card{ transition:transform .14s var(--ease), box-shadow .14s var(--ease), border-color .14s var(--ease); }
+  .kh-tile:hover, .kh-ccard:hover{ transform:translateY(-2px); box-shadow:var(--sh-2); border-color:var(--border-strong); }
+  .d8-card:hover{ border-color:var(--border-strong); box-shadow:var(--sh-1); }
+  .kp-row:hover, .d8-mrow:hover, .d8-visrow:hover{ background:var(--box-bg); }
+  .kw-mini:hover, .kh-mini:hover, .kh-chip:hover, .d8-mpin:hover{ border-color:var(--border-strong); color:var(--text); }
+  .d8-aif:hover{ transform:translateY(-1px); }
+  .kp-cell:hover{ transform:translateY(-1px); }
+  /* 쓸 수 있는 칸임을 알려 준다 */
+  .d8-jotin:hover, .d8-min:hover, .kv2-url:hover{ border-color:var(--border-strong); }
+}
+
+/* ── 주요한 것은 더 또렷하게 ──────────────────────────────────────
+   '지금 해야 할 것'(오늘의 한 조각의 길 · 할 일 적는 칸 · 주요 단추)이 먼저 눈에 들어오게. */
+.d8-daily{ border-color:var(--border-strong); box-shadow:var(--sh-1); }
+.d8-dcta{ display:inline-flex; align-items:center; gap:4px; padding:7px 13px; border:1px solid var(--border-strong);
+  border-radius:9px; background:var(--card); font-weight:650; border-bottom-width:1px; transition:background .14s var(--ease), color .14s var(--ease), border-color .14s var(--ease); }
+@media(hover:hover) and (pointer:fine){
+  .d8-dcta:hover{ background:var(--ink); color:var(--card); border-color:var(--ink); }
+}
+.d8-jot .d8-jotin{ border-width:1.5px; }
+.d8-jot .d8-jotin:focus{ border-color:var(--ink); box-shadow:0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent); }
+.modal-ok{ font-weight:700; }
+.kw-mini.primary, .kh-mini.primary{ border-color:var(--ink); color:var(--text); font-weight:700; }
+
+/* ── ④ 지금 보는 곳 ──────────────────────────────────────────────── */
+/* 위 메뉴 */
+.topbar .navbtn.on{ color:var(--text); font-weight:700; position:relative; }
+.topbar .navbtn.on::after{ content:''; position:absolute; left:10px; right:10px; bottom:2px; height:2px;
+  border-radius:2px; background:var(--accent); }
+/* 아래 메뉴(폰) — 아이콘이 또렷해지고 점이 붙는다 */
+.botnav .bn-item{ transition:color .14s var(--ease); position:relative; }
+.botnav .bn-item.on{ color:var(--accent); font-weight:700; }
+.botnav .bn-item.on .bn-ic{ transform:translateY(-1px); }
+.botnav .bn-item.on::before{ content:''; position:absolute; top:4px; left:50%; width:22px; height:22px;
+  transform:translateX(-50%); border-radius:8px; background:color-mix(in srgb, var(--accent) 10%, transparent); }
+/* 연구 화면 탭 */
+.kp-tab{ transition:color .14s var(--ease), background .14s var(--ease); }
+.kp-tab.on{ font-weight:700; }
+@media(hover:hover) and (pointer:fine){ .kp-tab:not(.on):hover{ background:var(--box-bg); color:var(--text); } }
+/* 목차 틀 */
+.sh-toc a.on, .sh-toc button.on, .sh-toc [aria-current="page"]{ font-weight:700; color:var(--text); }
+
+/* ── 새로 생긴 대문 머리줄(연도 · 공식 원문 · 관리) ── */
+.kh-headrow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.kh-headrow .kh-spacer{ flex:1 1 auto; }
+.kh-headrow .kh-yearone{ font-size:13px; font-weight:700; color:var(--text); letter-spacing:-.01em; }
+.kh-headrow .kp-src{ font-size:12.5px; color:var(--text-dim); border-bottom:1px solid var(--border); }
+@media(hover:hover) and (pointer:fine){ .kh-headrow .kp-src:hover{ color:var(--text); border-color:var(--text); } }
+.kh-headrow .kp-lock{ font-size:12px; color:var(--text-dim); display:inline-flex; align-items:center; gap:4px; }
+@media(max-width:640px){ .kh-headrow{ gap:8px; margin-bottom:10px; } .kh-headrow .kh-spacer{ display:none; } .kh-headrow .kh-mini{ margin-left:auto; } }
+
+/* ── AI 창: 찾을 내용 적는 줄 ── */
+.d9-aiq{ gap:8px; }
+.d9-aiq[hidden]{ display:none; }
+.d9-aiq label{ flex:none; }
+.d9-aiq input{ flex:1 1 180px; min-width:0; }
+
+/* ── 동작을 줄이고 싶은 사람에게는 움직임 없이 ── */
+@media(prefers-reduced-motion:reduce){
+  .d9-press{ transform:none !important; filter:brightness(.95); }
+  .kh-tile:hover, .kh-ccard:hover, .d8-aif:hover, .kp-cell:hover{ transform:none; }
+  .kh-tile, .kh-ccard, .d8-card, .kp-tab, .botnav .bn-item, .d8-dcta{ transition:none; }
+}
 </style>
 </body>
 </html>

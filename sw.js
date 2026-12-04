@@ -3,63 +3,51 @@
       Supabase API·CAPTCHA는 절대 캐시하지 않는다. 문서(index.html)는 네트워크 먼저, 실패하면 캐시.
    2) 새 역할: 푸시 알림 표시 + 알림 탭 → 앱을 KYPT 탭으로 연다.
    ★캐시 이름을 올렸다(anda-v1 → anda-v2): 이 파일이 설치되면 예전 캐시는 activate에서 지워진다. */
-const CACHE = 'anda-v4';   // 세션 CI: manifest 파일명 변경(anda-archive.webmanifest)   // 세션 BS: 배지·목적지 수정 — 이름을 올려야 폰이 새 워커를 받는다
-const SHELL = ['./', './index.html', './icon-192.png', './icon-512.png', './anda-archive.webmanifest'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.addAll(SHELL).catch(() => {}))   // 하나 실패해도 설치는 진행
-      .then(() => self.skipWaiting())
-  );
+const CACHE = 'anda-v11';  // ★DS-9: 이동 정리 · 탭 주소 · 피드백 — 예전 캐시를 비운다
+const BASE = new URL(self.registration.scope);
+const CORE = ['./index.html','./vendor/supabase.js','./vendor/purify.min.js'];
+const SHELL = [...CORE,'./icon-192.png','./icon-512.png','./badge-96.png','./anda-archive.webmanifest'];
+const absolute = path => new URL(path,BASE).href;
+const appURL = absolute('./index.html');
+const assets = new Set(SHELL.slice(1).map(absolute));
+function cacheable(res){return res && res.ok && res.type==='basic' && !res.redirected && !/no-store|private/i.test(res.headers.get('cache-control')||'');}
+self.addEventListener('install', e=>{
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE);
+    await c.addAll(CORE.map(path=>new Request(absolute(path),{cache:'reload'})));
+    await Promise.all(SHELL.slice(CORE.length).map(path=>c.add(new Request(absolute(path),{cache:'reload'})).catch(()=>{})));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e=>{
+  e.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>/^anda-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  // Supabase(데이터·인증·스토리지)와 CAPTCHA는 서비스 워커가 손대지 않는다
-  if (url.hostname.includes('supabase.co') ||
-      url.hostname.includes('cloudflare.com') ||
-      url.hostname.includes('challenges.cloudflare.com')) return;
-
-  const isDoc = req.mode === 'navigate' ||
-                (req.destination === 'document') ||
-                url.pathname.endsWith('/') ||
-                url.pathname.endsWith('index.html');
-
-  if (isDoc) {
-    // 네트워크 먼저 → 새로 받은 index.html을 캐시에 넣는다. 실패하면 캐시본으로 앱을 띄운다.
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
-    );
-    return;
-  }
-
-  // 그 외 정적 자원(아이콘·CDN 라이브러리): 캐시 먼저, 없으면 받아서 캐시
-  e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.status === 200 && (res.type === 'basic' || res.type === 'cors')) {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => hit))
-  );
+self.addEventListener('fetch', e=>{
+  const req=e.request;
+  const url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==BASE.origin||req.headers.has('authorization')||req.headers.has('range')||url.search) return;
+  const isApp=(url.href===BASE.href||url.href===appURL) && req.mode==='navigate';
+  const isVendor=url.pathname.startsWith(new URL('./vendor/',BASE).pathname) && /\.(?:js|css|woff2?|ttf)$/.test(url.pathname);
+  if(!isApp&&!assets.has(url.href)&&!isVendor)return;
+  e.respondWith((async()=>{
+    const c=await caches.open(CACHE);
+    if(isApp){
+      try{
+        const res=await fetch(req,{cache:'no-cache'});
+        if(cacheable(res)&&/text\/html/i.test(res.headers.get('content-type')||'')) await c.put(appURL,res.clone()).catch(()=>{});
+        return res;
+      }catch(_){return await c.match(appURL)||Response.error();}
+    }
+    const hit=await c.match(req);
+    if(hit)return hit;
+    const res=await fetch(req);
+    if(cacheable(res))await c.put(req,res.clone()).catch(()=>{});
+    return res;
+  })());
 });
 
 /* ---------- 푸시 알림 (106 · kypt-nudge) ---------- */
@@ -84,11 +72,12 @@ self.addEventListener('notificationclick', (e) => {
      예전엔 origin 기준 '/#//kypt' 라서 GitHub Pages 같은 곳에서 404로 갔다. */
   const raw = (e.notification.data && e.notification.data.url) || '#//kypt';
   const base = self.registration.scope;                                  // 예: https://user.github.io/repo/
-  const target = /^https?:/i.test(raw) ? raw : new URL(raw.replace(/^\/+/, ''), base).href;
+  let target = new URL('#//kypt',base).href;
+  try { const u = new URL(typeof raw==='string' && /^\/(?!\/)/.test(raw) ? raw.slice(1) : raw,base); if(u.origin===BASE.origin && u.pathname.startsWith(BASE.pathname)) target=u.href; } catch (_) {}
   e.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const w of wins) {
-      if (new URL(w.url).origin === self.location.origin) {
+      if (new URL(w.url).origin === BASE.origin && new URL(w.url).pathname.startsWith(BASE.pathname)) {
         try { await w.focus(); } catch (_) {}
         try { if ('navigate' in w) { await w.navigate(target); } else { w.postMessage({ go: target }); } } catch (_) {}
         return;
