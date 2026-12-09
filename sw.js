@@ -3,7 +3,7 @@
       Supabase API·CAPTCHA는 절대 캐시하지 않는다. 문서(index.html)는 네트워크 먼저, 실패하면 캐시.
    2) 새 역할: 푸시 알림 표시 + 알림 탭 → 앱을 KYPT 탭으로 연다.
    ★캐시 이름을 올렸다(anda-v1 → anda-v2): 이 파일이 설치되면 예전 캐시는 activate에서 지워진다. */
-const CACHE = 'anda-v11';  // ★DS-9: 이동 정리 · 탭 주소 · 피드백 — 예전 캐시를 비운다
+const CACHE = 'anda-v13';  // ★DS-11: 디자인 v2(활자 척도 · 종이와 선) — 예전 캐시를 비운다
 const BASE = new URL(self.registration.scope);
 const CORE = ['./index.html','./vendor/supabase.js','./vendor/purify.min.js'];
 const SHELL = [...CORE,'./icon-192.png','./icon-512.png','./badge-96.png','./anda-archive.webmanifest'];
